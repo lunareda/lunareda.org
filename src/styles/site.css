@@ -196,6 +196,8 @@ pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-ra
 .footer { border-top: 1px solid var(--line); padding: 40px var(--gutter) 88px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; color: var(--muted); font-size: 15px; background: var(--bg); }
 .footer nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .footer p { max-width: 520px; }
+.footer-licence { font-size: 14px; margin-top: 10px; }
+.footer-licence a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 @media (max-width: 760px) {
   body { font-size: 16px; }

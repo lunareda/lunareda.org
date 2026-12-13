@@ -42,3 +42,14 @@ and memory signals exist only in Chromium browsers; core count and reduced motio
 - [ ] Register ferroeda.org, add `public/CNAME`, make the repository public, switch on GitHub
       Pages and run the deploy workflow.
 - [ ] Replace the placeholder logo.
+
+## Licence
+
+- **Code** (Astro components, layouts, scripts, styles, build and check scripts): GPL-3.0-or-later,
+  in [`LICENSE`](LICENSE).
+- **Content** (the words on the pages and the drawings in `src/drawings/`): Creative Commons
+  Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
+  "FerroEDA" and link to ferroeda.org when you reuse it.
+- **Fonts** in `src/assets/fonts/` keep their own SIL Open Font License, in `public/licenses/`.
+- The FerroEDA, FerroSchem and FerroWave names and the logo are covered by neither licence; they
+  follow the FerroEDA brand and trademark policy.

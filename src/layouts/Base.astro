@@ -51,7 +51,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <slot />
 </main>
 <footer class="footer">
-  <p>FerroEDA builds free, open-source tools for designing chips and circuits, written in Rust and released under the GPL-3.0-or-later licence.</p>
+  <div class="footer-about">
+    <p>FerroEDA builds free, open-source tools for designing chips and circuits, written in Rust and released under the GPL-3.0-or-later licence.</p>
+    <p class="footer-licence">This site's code is under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>. Its words and drawings are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The names and logo are not.</p>
+  </div>
   <nav aria-label="Footer">
     <ul>
       <li><a href={url("ferroschem/")}>FerroSchem</a></li>

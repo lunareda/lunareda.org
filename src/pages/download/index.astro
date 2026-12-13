@@ -1,0 +1,61 @@
+---
+import Base from "../../layouts/Base.astro";
+import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+---
+<Base title="Download FerroSchem and FerroWave" description="Download FerroSchem with FerroWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Download</p>
+    <h1>Get FerroSchem.</h1>
+    <p class="lead">One download gives you FerroSchem with FerroWave built in. Every build is free and open source under GPL-3.0-or-later.</p>
+    <p class="muted">The first public release is on 29 December 2026. Until then these buttons lead to the releases page.</p>
+  </header>
+
+  <div class="grid">
+    <article class="card platform-card" data-platform="windows" aria-labelledby="dl-win">
+      <span class="badge" data-badge hidden>Your system</span>
+      <h3 id="dl-win">Windows</h3>
+      <p>64-bit Windows. Run the installer from the releases page.</p>
+      <a class="btn btn-primary" href={RELEASES}>Download for Windows</a>
+    </article>
+    <article class="card platform-card" data-platform="mac" aria-labelledby="dl-mac">
+      <span class="badge" data-badge hidden>Your system</span>
+      <h3 id="dl-mac">macOS</h3>
+      <p>Download the macOS build from the releases page and move FerroSchem to Applications.</p>
+      <a class="btn btn-primary" href={RELEASES}>Download for macOS</a>
+    </article>
+    <article class="card platform-card" data-platform="linux" aria-labelledby="dl-linux">
+      <span class="badge" data-badge hidden>Your system</span>
+      <h3 id="dl-linux">Linux</h3>
+      <p>64-bit Linux. Download the build from the releases page.</p>
+      <a class="btn btn-primary" href={RELEASES}>Download for Linux</a>
+    </article>
+    <article class="card platform-card" id="web" aria-labelledby="dl-web">
+      <h3 id="dl-web">In your browser</h3>
+      <p>Nothing to install. It runs on your device, keeps working offline, and can be installed as an app from the browser menu.</p>
+      <a class="btn" href={RELEASES}>Open in browser</a>
+    </article>
+  </div>
+
+  <section class="panel" aria-labelledby="dl-source">
+    <h2 id="dl-source">Build from source.</h2>
+    <p>You need a recent Rust toolchain. Then:</p>
+    <pre><code>git clone https://github.com/ferro-eda/ferroschem
+cd ferroschem
+cargo run --release -p ferroschem-desktop</code></pre>
+    <p class="muted">For simulation, install ngspice and make sure it is on your PATH.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="dl-next">
+    <h2 id="dl-next">Next steps.</h2>
+    <ol class="steps">
+      <li>Watch the first tutorial on <a href={url("learn/")}>Learn</a>.</li>
+      <li>Read the <a href={DOCS}>docs</a>.</li>
+      <li>Report problems or ideas on <a href="https://github.com/ferro-eda/ferroschem/issues">GitHub</a>.</li>
+    </ol>
+  </section>
+</div>
+</Base>
+<script>
+  import "../../scripts/download.js";
+</script>

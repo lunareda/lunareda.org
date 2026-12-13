@@ -1,0 +1,41 @@
+<defs><pattern id="cd-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#32302f"/></pattern></defs>
+<rect width="560" height="340" fill="url(#cd-grid)"/>
+<path d="M150 40 H380" stroke="#83a598" stroke-width="2"/>
+<text x="142" y="44" fill="#ebdbb2" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">VDD</text>
+<g transform="translate(216 100) scale(-1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M3 -10 L10 -14 L10 -6 Z" fill="#b8bb26"/></g>
+<text x="224" y="78" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">M3</text>
+<g transform="translate(344 100) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M3 -10 L10 -14 L10 -6 Z" fill="#b8bb26"/></g>
+<text x="336" y="78" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">M4</text>
+<g transform="translate(184 200) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M12 10 L5 6 L5 14 Z" fill="#b8bb26"/></g>
+<text x="176" y="178" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">M1</text>
+<g transform="translate(376 200) scale(-1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M12 10 L5 6 L5 14 Z" fill="#b8bb26"/></g>
+<text x="384" y="178" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">M2</text>
+<g transform="translate(264 282) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M12 10 L5 6 L5 14 Z" fill="#b8bb26"/></g>
+<text x="256" y="260" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">M5</text>
+<path d="M200 68 L200 40" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="200" cy="40" r="3.5" fill="#fb4934"/>
+<path d="M360 68 L360 40" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="360" cy="40" r="3.5" fill="#fb4934"/>
+<path d="M240 100 L320 100" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M256 100 L256 150 L200 150" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="256" cy="100" r="3.5" fill="#fb4934"/>
+<circle cx="200" cy="150" r="3.5" fill="#fb4934"/>
+<path d="M200 132 L200 168" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M360 132 L360 168" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M360 150 L500 150" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="360" cy="150" r="3.5" fill="#fb4934"/>
+<path d="M400 200 L430 200 L430 150" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="430" cy="150" r="3.5" fill="#fb4934"/>
+<circle cx="470" cy="150" r="3.5" fill="#fb4934"/>
+<path d="M470 150 V176.0 M458 176.0 H482 M458 184.0 H482 M470 184.0 V210" fill="none" stroke="#b8bb26" stroke-width="2"/>
+<text x="486" y="184.0" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">CL</text>
+<path d="M459 210 H481 M463 215 H477 M467 220 H473" stroke="#b8bb26" stroke-width="2"/>
+<text x="504" y="154" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vout</text>
+<path d="M160 200 L120 200" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<text x="114" y="204" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">vin</text>
+<path d="M200 232 L200 250 L360 250 L360 232" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="280" cy="250" r="3.5" fill="#fb4934"/>
+<path d="M240 282 L196 282" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<text x="190" y="286" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">vbias</text>
+<path d="M280 314 L280 322" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M269 322 H291 M273 327 H287 M277 332 H283" stroke="#b8bb26" stroke-width="2"/>

@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { url, DOCS, GITHUB, RELEASES } from "../lib/links";
+---
+<Base title="Page not found · FerroEDA" description="This page does not exist on the FerroEDA website.">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">404 · open circuit</p>
+    <h1>Nothing is connected here.</h1>
+    <p class="lead">This page doesn't exist, or it has moved.</p>
+    <div class="btn-row"><a class="btn btn-primary" href={url("")}>Go to the home page</a><a class="btn" href={url("download/")}>Download</a></div>
+  </header>
+</div>
+</Base>

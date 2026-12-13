@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import heroSchematic from "../../drawings/hero-schematic.svg?raw";
+---
+<Base title="FerroSchem: schematic capture and netlisting in Rust" description="FerroSchem is a free, open-source schematic editor that opens xschem files, writes SPICE, Verilog and VHDL netlists, and runs on the desktop and in the browser." section="ferroschem">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">FerroSchem</p>
+    <h1>Schematic capture that keeps up with you.</h1>
+    <p class="lead">Draw at transistor level or with blocks, check the sheet, simulate and netlist, all in one window. FerroSchem is written in pure Rust and runs the same on Windows, macOS, Linux and in your browser.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn" href={url("download/#web")}>Try it in your browser</a>
+    </div>
+  </header>
+
+  <div class="figure dots" role="img" aria-label="A transistor-level amplifier drawn in FerroSchem">
+    <svg viewBox="0 0 560 340">
+<Fragment set:html={heroSchematic} />
+    </svg>
+  </div>
+
+  <section class="section-title" aria-labelledby="files">
+    <h2 id="files">Your files, in the open.</h2>
+    <p class="muted">Bring your existing work and keep it readable.</p>
+  </section>
+  <ul class="feature-list">
+    <li><strong>Native format.</strong> <code>.fsch</code> and <code>.fsym</code> are plain-text S-expressions that read well in a diff and a code review.</li>
+    <li><strong>xschem compatible.</strong> Open and save <code>.sch</code> and <code>.sym</code> files, including symbols from open-source PDK libraries.</li>
+    <li><strong>Hierarchy.</strong> Subcircuits live on their own sheets, each saved to its own file.</li>
+    <li><strong>Symbol editor.</strong> Draw symbols, reorder pins, or make a symbol from a schematic.</li>
+  </ul>
+
+  <section class="section-title" aria-labelledby="check">
+    <h2 id="check">Check it, simulate it, netlist it.</h2>
+  </section>
+  <ul class="feature-list">
+    <li><strong>Netlists.</strong> Flat and hierarchical SPICE, Verilog and VHDL, with buses expanded for you.</li>
+    <li><strong>Electrical rule check.</strong> Analog-aware rules catch shorts, floating inputs and clashing outputs before you simulate.</li>
+    <li><strong>Simulation.</strong> Run ngspice from the sheet and see the results in <a href={url("ferrowave/")}>FerroWave</a>.</li>
+    <li><strong>Behavioural blocks.</strong> Use portable behavioural sources, Verilog-A models compiled with OpenVAF, and code models.</li>
+  </ul>
+
+  <section class="section-title" aria-labelledby="automate">
+    <h2 id="automate">Automate the boring parts.</h2>
+  </section>
+  <ul class="feature-list">
+    <li><strong>Everything is a command.</strong> Every action in the window is also a command you can call from the CLI or a script.</li>
+    <li><strong>Scripting.</strong> Drive FerroSchem from Python, Lua or Tcl.</li>
+    <li><strong>Bring your own AI agent.</strong> An MCP server lets the agent of your choice read and edit the design. Every AI edit shows as a diff for you to accept, and undoes in one step. No model or key is bundled.</li>
+    <li><strong>Desktop and web.</strong> The browser version installs as an offline app and keeps your work on your device.</li>
+  </ul>
+
+  <section class="panel" aria-labelledby="learn-more">
+    <h2 id="learn-more">Learn as you go.</h2>
+    <p>FerroSchem is built in the open as a handbook too: every feature comes with notes on the circuit idea and the Rust behind it. Start with the <a href={url("learn/")}>video tutorials</a> or read the <a href={DOCS}>docs</a>.</p>
+  </section>
+</div>
+</Base>

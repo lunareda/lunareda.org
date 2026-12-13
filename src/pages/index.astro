@@ -1,0 +1,99 @@
+---
+import Base from "../layouts/Base.astro";
+import { url, DOCS, GITHUB, RELEASES } from "../lib/links";
+import canvas from "../drawings/canvas.svg?raw";
+import heroSchematic from "../drawings/hero-schematic.svg?raw";
+import heroWaveform from "../drawings/hero-waveform.svg?raw";
+---
+<Base title="FerroEDA: open-source EDA, forged in Rust" description="FerroSchem draws schematics and writes netlists. FerroWave plots what your simulator gives back. Free and open source, on your desktop or in your browser." bodyClass="home">
+<div class="stage" aria-hidden="true">
+  <svg>
+    <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.2" fill="#32302f"/></pattern></defs>
+    <g class="camera" data-camera>
+      <rect x="-3000" y="-3000" width="9000" height="8000" fill="url(#grid)"/>
+<Fragment set:html={canvas} />
+    </g>
+  </svg>
+</div>
+
+<section class="home-section hero" aria-labelledby="hero-title" data-stop="960,560,0.62" data-focus="opamp bandgap">
+  <div class="panel">
+    <p class="kicker">First public release · 29 December 2026</p>
+    <h1 id="hero-title">Open-source EDA, forged in Rust.</h1>
+    <p class="lead">FerroSchem draws schematics and writes netlists. FerroWave plots what your simulator gives back. Both run on your desktop or in your browser, free under GPL-3.0.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn" href={url("download/#web")}>Try it in your browser</a>
+    </div>
+    <p class="platforms">Windows · macOS · Linux · Web</p>
+  </div>
+  <div class="app-window" role="img" aria-label="FerroSchem window with a transistor-level amplifier on the sheet and its simulated step response below">
+    <div class="app-titlebar"><i style="background:#fb4934"></i><i style="background:#fabd2f"></i><i style="background:#b8bb26"></i><span>FerroSchem · sheet1.fsch</span></div>
+    <div class="app-body">
+      <div class="app-tools"><i></i><i></i><i></i><i></i></div>
+      <div class="app-canvas">
+        <svg viewBox="0 0 560 340">
+<Fragment set:html={heroSchematic} />
+        </svg>
+        <div class="app-pane-label">FerroWave · .tran</div>
+        <svg viewBox="0 0 560 120">
+<Fragment set:html={heroWaveform} />
+        </svg>
+      </div>
+    </div>
+    <div class="app-status"><span>6 instances · 7 nets</span><b>ERC clean</b></div>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="s-schem" data-stop="1380,600,0.9" data-focus="bandgap">
+  <div class="panel">
+    <p class="kicker">FerroSchem · schematic capture</p>
+    <h2 id="s-schem">Draw real circuits, from transistors up.</h2>
+    <p>Place devices, wire them up and check the sheet as you go. FerroSchem saves to its own readable <code>.fsch</code> format, opens existing xschem <code>.sch</code> files, and writes SPICE, Verilog and VHDL netlists.</p>
+    <div class="btn-row"><a class="btn" href={url("ferroschem/")}>Explore FerroSchem</a></div>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="s-wave" data-stop="640,1250,0.85" data-focus="buck">
+  <div class="panel">
+    <p class="kicker">FerroWave · waveform viewer</p>
+    <h2 id="s-wave">See every node switch.</h2>
+    <p>Run ngspice from the schematic and FerroWave plots every node you probe: transient, DC sweeps and Bode plots, analog and digital, with cursors for measuring.</p>
+    <div class="btn-row"><a class="btn" href={url("ferrowave/")}>Explore FerroWave</a></div>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="s-power" data-stop="1430,1190,0.95" data-focus="ldo bandgap">
+  <div class="panel">
+    <p class="kicker">Power and precision</p>
+    <h2 id="s-power">References, regulators, loops.</h2>
+    <p>Build references, regulators and feedback loops at transistor level with open-source PDK libraries, then step the load and watch the loop recover.</p>
+    <div class="btn-row"><a class="btn" href={url("learn/")}>See the tutorials</a></div>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="s-mixed" data-stop="2100,1230,0.9" data-focus="digital">
+  <div class="panel">
+    <p class="kicker">Mixed signal</p>
+    <h2 id="s-mixed">Analog and digital on one sheet.</h2>
+    <p>Gates, flip-flops and transistors sit on the same sheet and go out in one netlist. Script the whole flow in Python, Lua or Tcl, or let your own AI agent drive it with every edit shown for review first.</p>
+    <div class="btn-row"><a class="btn" href={DOCS}>Read the docs</a></div>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="s-get" data-stop="1330,920,0.42" data-focus="opamp bandgap buck ldo digital">
+  <div class="panel">
+    <p class="kicker">29 December 2026</p>
+    <h2 id="s-get">Download, install, build something.</h2>
+    <p>Free and open source under GPL-3.0-or-later. Learn the tools from the video tutorials, or read the handbook to see how they are built.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn" href={url("ferrowave/")}>Get FerroWave</a>
+      <a class="btn" href={url("learn/")}>Watch the tutorials</a>
+    </div>
+  </div>
+</section>
+</Base>
+<script>
+  import "../scripts/home.js";
+</script>

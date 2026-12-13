@@ -1,0 +1,71 @@
+---
+// Page shell: head, navigation, footer and the lite-page switch.
+import "../styles/site.css";
+import liteScript from "../scripts/lite.js?raw";
+import Logo from "../components/Logo.astro";
+import { NAV, GITHUB, url } from "../lib/links";
+
+interface Props {
+  title: string;
+  description: string;
+  section?: string;
+  bodyClass?: string;
+}
+const { title, description, section, bodyClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#1d2021">
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<link rel="icon" href={url("favicon.svg")} type="image/svg+xml">
+<!-- Runs before the first paint, so the lite page never fetches a web font. -->
+<script is:inline set:html={liteScript}></script>
+</head>
+<body class={bodyClass}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href={url("")} aria-label="FerroEDA home"><Logo />FerroEDA</a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      {NAV.map((item) => (
+        <li><a href={item.href} aria-current={item.section && item.section === section ? "page" : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-small" type="button" data-lite-toggle aria-pressed="false" hidden>Lite page: <span data-lite-word>Off</span></button>
+    <a class="btn btn-primary" href={url("download/")} aria-current={section === "download" ? "page" : undefined}>Download</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <slot />
+</main>
+<footer class="footer">
+  <p>FerroEDA builds free, open-source tools for designing chips and circuits, written in Rust and released under the GPL-3.0-or-later licence.</p>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href={url("ferroschem/")}>FerroSchem</a></li>
+      <li><a href={url("ferrowave/")}>FerroWave</a></li>
+      <li><a href={url("download/")}>Download</a></li>
+      <li><a href={url("learn/")}>Learn</a></li>
+      <li><a href={url("about/")}>About</a></li>
+      <li><a href={GITHUB}>GitHub</a></li>
+    </ul>
+  </nav>
+</footer>
+<p class="lite-status" role="status" aria-live="polite" data-lite-status hidden></p>
+<script>
+  import "../scripts/site.js";
+</script>
+</body>
+</html>

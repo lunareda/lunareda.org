@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import heroWaveform from "../../drawings/hero-waveform.svg?raw";
+---
+<Base title="FerroWave: open-source waveform viewer" description="FerroWave plots simulation results from ngspice: transient, DC sweeps and Bode plots, analog and digital, with cursors and overlays across corners." section="ferrowave">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">FerroWave</p>
+    <h1>See every node switch.</h1>
+    <p class="lead">FerroWave plots what your simulator gives back, fast enough to stay out of your way. Probe a net on the schematic and its waveform is there.</p>
+    <p class="muted">For the 29 December release, FerroWave comes built into FerroSchem. A standalone download follows.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem with FerroWave</a>
+    </div>
+  </header>
+
+  <div class="figure dots" role="img" aria-label="An input step and the amplifier output following it, plotted in FerroWave">
+    <svg viewBox="0 0 560 120">
+<Fragment set:html={heroWaveform} />
+    </svg>
+  </div>
+
+  <ul class="feature-list">
+    <li><strong>Every analysis.</strong> Operating point, DC sweeps, transient, and AC as Bode plots in decibels and degrees.</li>
+    <li><strong>Analog and digital.</strong> Voltages, currents and logic signals on the same time axis.</li>
+    <li><strong>Cursors.</strong> Place cursors to read values, deltas and timing between edges.</li>
+    <li><strong>Corners side by side.</strong> Overlay runs from several corners or sweeps on one plot.</li>
+    <li><strong>Big results.</strong> Raw files stream in, and only the signals you plot are kept in memory.</li>
+    <li><strong>From your scripts.</strong> Load results into NumPy with the Python package.</li>
+  </ul>
+
+  <section class="panel" aria-labelledby="wave-learn">
+    <h2 id="wave-learn">New to waveforms?</h2>
+    <p>The tutorials walk through a first simulation from schematic to plot. See <a href={url("learn/")}>Learn</a>.</p>
+  </section>
+</div>
+</Base>

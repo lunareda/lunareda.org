@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+---
+<Base title="Learn FerroSchem and FerroWave" description="Video tutorials and docs for FerroSchem and FerroWave, from a first schematic to simulation, netlisting and scripting." section="learn">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Learn</p>
+    <h1>From first wire to first waveform.</h1>
+    <p class="lead">Short video tutorials walk through real work in FerroSchem and FerroWave. The first ones arrive with the release on 29 December 2026.</p>
+  </header>
+
+  <section class="section-title" aria-labelledby="videos">
+    <h2 id="videos">Video tutorials</h2>
+    <p class="muted">Videos open on YouTube, so nothing loads on this page until you choose one.</p>
+  </section>
+  <div class="grid">
+    <article class="card"><p class="kicker">01</p><h3>Install and draw your first schematic</h3><p>Place devices, wire them and save a sheet.</p><p class="mono muted">Coming 29 December</p></article>
+    <article class="card"><p class="kicker">02</p><h3>Simulate and plot in FerroWave</h3><p>Run a transient analysis and measure it with cursors.</p><p class="mono muted">Coming 29 December</p></article>
+    <article class="card"><p class="kicker">03</p><h3>Open an existing xschem project</h3><p>Bring in your sheets, symbols and PDK libraries.</p><p class="mono muted">Coming 29 December</p></article>
+    <article class="card"><p class="kicker">04</p><h3>Netlist to SPICE, Verilog and VHDL</h3><p>Hierarchy, buses and what ends up in each netlist.</p><p class="mono muted">Coming soon</p></article>
+    <article class="card"><p class="kicker">05</p><h3>Script your flow</h3><p>Automate edits and runs from Python, Lua or Tcl.</p><p class="mono muted">Coming soon</p></article>
+    <article class="card"><p class="kicker">06</p><h3>Work with your own AI agent</h3><p>Connect an agent, review its edits and undo in one step.</p><p class="mono muted">Coming soon</p></article>
+  </div>
+
+  <section class="panel" aria-labelledby="docs">
+    <h2 id="docs">Docs and the handbook</h2>
+    <p>The <a href={DOCS}>docs</a> cover every command and file format. The handbook explains the ideas behind them, from what schematic capture is to how FerroSchem is built in Rust, written for people learning both.</p>
+  </section>
+</div>
+</Base>

@@ -27,7 +27,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
       <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
       <a class="btn" href={url("download/#web")}>Try it in your browser</a>
     </div>
-    <p class="platforms">Windows · macOS · Linux · Web</p>
+    <p class="platforms">Windows · macOS · Linux · Web · Phone browsers</p>
   </div>
   <div class="app-window" role="img" aria-label="FerroSchem window with a transistor-level amplifier on the sheet and its simulated step response below">
     <div class="app-titlebar"><i style="background:#fb4934"></i><i style="background:#fabd2f"></i><i style="background:#b8bb26"></i><span>FerroSchem · sheet1.fsch</span></div>
@@ -75,7 +75,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
     <h2 id="s-pdk">Bring your PDK.</h2>
     <p>Tested with the open-source SKY130, GF180MCU and IHP SG13G2 PDKs. FerroSchem loads their xschem symbols, simulates across process corners and temperatures, and compares every run on one plot.</p>
     <div class="btn-row">
-      <a class="btn" href={DOCS + "guides/xschem/"}>Use your libraries</a>
+      <a class="btn" href={DOCS + "guides/pdks/"}>Set up a PDK</a>
     </div>
   </div>
 </section>
@@ -86,6 +86,9 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
     <h2 id="s-layout">Check the layout against your schematic.</h2>
     <p>FerroSchem runs DRC with Magic or KLayout and LVS with Magic and Netgen. It can also extract parasitics and compare your simulation before and after layout.</p>
     <p class="muted">Planned next: FerroLayout, our own layout editor.</p>
+    <div class="btn-row">
+      <a class="btn" href={DOCS + "guides/layout/"}>How to check a layout</a>
+    </div>
   </div>
 </section>
 
@@ -104,7 +107,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   <div class="panel">
     <p class="kicker">29 December 2026</p>
     <h2 id="s-get">Free and open source.</h2>
-    <p>FerroSchem and FerroWave are released under GPL-3.0-or-later, for Windows, macOS, Linux and the web.</p>
+    <p>FerroSchem and FerroWave are released under GPL-3.0-or-later, for Windows, macOS, Linux and the web. The web app works on phones and tablets too, with touch controls.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
       <a class="btn" href={url("ferrowave/")}>Explore FerroWave</a>

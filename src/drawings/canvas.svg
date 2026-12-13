@@ -20,16 +20,16 @@
 <path d="M364 534 L364 560 L516 560 L516 534" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="440" cy="560" r="3.5" fill="#fb4934"/>
 <g transform="translate(424 592) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M12 10 L5 6 L5 14 Z" fill="#b8bb26"/></g>
-<text x="416" y="570" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">M5</text>
+<text x="412" y="577" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">M5</text>
 <path d="M440 624 L440 640" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <path d="M429 640 H451 M433 645 H447 M437 650 H443" stroke="#b8bb26" stroke-width="2"/>
 <path d="M400 592 L372 592" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <text x="368" y="596" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">vbias</text>
 <path d="M324 502 L296 502" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
-<text x="292" y="506" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">vin−</text>
+<text x="292" y="506" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">vout</text>
 <circle cx="296" cy="502" r="3.5" fill="#fb4934"/>
 <path d="M556 502 L600 502" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
-<text x="568" y="494" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vin+</text>
+<text x="568" y="494" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vin</text>
 <circle cx="600" cy="502" r="3.5" fill="#fb4934"/>
 <path d="M516 450 L696 450" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="516" cy="450" r="3.5" fill="#fb4934"/>
@@ -50,14 +50,16 @@
 <text x="604" y="520.0" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">Cc</text>
 <path d="M620 540 L736 540" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="736" cy="540" r="3.5" fill="#fb4934"/>
-<path d="M736 540 L820 540" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
-<text x="824" y="544" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vout</text>
-<circle cx="820" cy="540" r="3.5" fill="#fb4934"/>
-<path class="anim flow" d="M516 320 L516 368" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
-<path class="anim flow" d="M736 320 L736 418" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M736 540 L850 540" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<text x="854" y="544" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vout</text>
+<circle cx="850" cy="540" r="3.5" fill="#fb4934"/>
+<circle cx="800" cy="540" r="3.5" fill="#fb4934"/>
+<path d="M800 540 V581 M788 581 H812 M788 589 H812 M800 589 V630" fill="none" stroke="#b8bb26" stroke-width="2"/>
+<text x="816" y="589" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">CL</text>
+<path d="M789 630 H811 M793 635 H807 M797 640 H803" stroke="#b8bb26" stroke-width="2"/>
 </g>
 <g class="circuit" data-circuit="bandgap">
-<path d="M1120 320 H1660" stroke="#83a598" stroke-width="2"/>
+<path d="M1120 320 H1780" stroke="#83a598" stroke-width="2"/>
 <text x="1112" y="324" fill="#ebdbb2" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">VDD</text>
 <g transform="translate(1200 400) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M3 -10 L10 -14 L10 -6 Z" fill="#b8bb26"/></g>
 <text x="1192" y="378" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">M1</text>
@@ -103,9 +105,9 @@
 <path d="M1536 470 V501.0 L1542 503.3333333333333 L1530 508.0 L1542 512.6666666666666 L1530 517.3333333333334 L1542 522.0 L1530 526.6666666666666 L1536 529.0 V560" fill="none" stroke="#b8bb26" stroke-width="2" stroke-linejoin="round"/>
 <text x="1524" y="519.0" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">R2</text>
 <circle cx="1536" cy="470" r="3.5" fill="#fb4934"/>
-<path d="M1536 470 L1640 470" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
-<text x="1644" y="474" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vref</text>
-<circle cx="1640" cy="470" r="3.5" fill="#fb4934"/>
+<path d="M1536 470 L1690 470 L1690 560 L1720 560" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<text x="1612" y="462" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vref</text>
+
 <path d="M1260 690 L1332 730 L1260 770 Z" fill="#1d2021" stroke="#b8bb26" stroke-width="2"/>
 <text x="1268" y="715" fill="#b8bb26" font-family="Inter, sans-serif" font-size="16" text-anchor="start">−</text>
 <text x="1268" y="756" fill="#b8bb26" font-family="Inter, sans-serif" font-size="16" text-anchor="start">+</text>
@@ -115,11 +117,23 @@
 <path d="M1376 490 L1440 490 L1440 800 L1200 800 L1200 750 L1244 750" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <path d="M1332 730 L1390 730" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <text x="1394" y="734" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vg</text>
-<text x="1460" y="700" fill="#8ec07c" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">VREF = VEB3 + (R2/R1)·VT·ln 8</text>
-<text x="1460" y="722" fill="#8ec07c" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">≈ 1.2 V, flat over temperature</text>
-<path class="anim flow" d="M1216 320 L1216 368" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
-<path class="anim flow" d="M1376 320 L1376 368" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
-<path class="anim flow" d="M1536 320 L1536 368" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="1760" cy="320" r="3.5" fill="#fb4934"/>
+<path d="M1760 320 V361 L1766 363.3 L1754 368 L1766 372.7 L1754 377.3 L1766 382 L1754 386.7 L1760 389 V430" fill="none" stroke="#b8bb26" stroke-width="2" stroke-linejoin="round"/>
+<text x="1748" y="379" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">RS</text>
+<path d="M1760 430 L1760 528" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1760" cy="480" r="3.5" fill="#fb4934"/>
+<g transform="translate(1744 560) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M12 10 L5 6 L5 14 Z" fill="#b8bb26"/></g>
+<text x="1736" y="538" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">MS1</text>
+<path d="M1760 592 L1760 610" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1749 610 H1771 M1753 615 H1767 M1757 620 H1763" stroke="#b8bb26" stroke-width="2"/>
+<path d="M1760 480 L1800 480" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<text x="1768" y="474" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">st</text>
+<g transform="translate(1824 480) scale(1 1)" fill="none" stroke="#b8bb26" stroke-width="2"><path d="M-24 0 H-7 M-7 -14 V14"/><path d="M0 -16 V16" stroke-width="3"/><path d="M0 -10 H16 V-32 M0 10 H16 V32"/><path d="M12 10 L5 6 L5 14 Z" fill="#b8bb26"/></g>
+<text x="1832" y="442" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">MS2</text>
+<path d="M1840 448 L1840 420" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<text x="1840" y="412" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">vg</text>
+<path d="M1840 512 L1840 530" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1829 530 H1851 M1833 535 H1847 M1837 540 H1843" stroke="#b8bb26" stroke-width="2"/>
 </g>
 <g class="circuit" data-circuit="buck">
 <path d="M300 1040 L456 1040" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
@@ -169,7 +183,7 @@
 <text x="860" y="1094" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">hs</text>
 <text x="860" y="1134" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">ls</text>
 <path class="anim flow" d="M456 1040 L456 1068" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
-<path class="anim flow" d="M456 1170 L490 1170 L610 1170 L740 1170" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
+<path class="anim flow" d="M456 1170 L490 1170 M610 1170 L740 1170" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
 </g>
 <g class="circuit" data-circuit="ldo">
 <path d="M1220 1030 L1456 1030" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
@@ -187,11 +201,17 @@
 <path d="M1254 1080 L1222 1080" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <text x="1218" y="1084" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">vref</text>
 <circle cx="1222" cy="1080" r="3.5" fill="#fb4934"/>
-<path d="M1456 1132 L1456 1170 L1660 1170" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1456 1132 L1456 1170 L1760 1170" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="1560" cy="1170" r="3.5" fill="#fb4934"/>
 <circle cx="1620" cy="1170" r="3.5" fill="#fb4934"/>
-<text x="1664" y="1174" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vout</text>
-<circle cx="1660" cy="1170" r="3.5" fill="#fb4934"/>
+<text x="1764" y="1174" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">vout</text>
+<circle cx="1760" cy="1170" r="3.5" fill="#fb4934"/>
+<circle cx="1700" cy="1170" r="3.5" fill="#fb4934"/>
+<path d="M1700 1170 V1201 M1700 1229 V1260 M1700 1206 V1222" fill="none" stroke="#b8bb26" stroke-width="2"/>
+<circle cx="1700" cy="1215" r="14" fill="none" stroke="#b8bb26" stroke-width="2"/>
+<path d="M1700 1225 L1696 1217 L1704 1217 Z" fill="#b8bb26"/>
+<text x="1720" y="1219" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">ILOAD</text>
+<path d="M1689 1260 H1711 M1693 1265 H1707 M1697 1270 H1703" stroke="#b8bb26" stroke-width="2"/>
 <path d="M1560 1170 V1191.0 L1566 1193.3333333333333 L1554 1198.0 L1566 1202.6666666666667 L1554 1207.3333333333333 L1566 1212.0 L1554 1216.6666666666667 L1560 1219.0 V1240" fill="none" stroke="#b8bb26" stroke-width="2" stroke-linejoin="round"/>
 <text x="1548" y="1209.0" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">R1</text>
 <path d="M1560 1240 V1261.0 L1566 1263.3333333333333 L1554 1268.0 L1566 1272.6666666666667 L1554 1277.3333333333333 L1566 1282.0 L1554 1286.6666666666667 L1560 1289.0 V1310" fill="none" stroke="#b8bb26" stroke-width="2" stroke-linejoin="round"/>
@@ -204,7 +224,7 @@
 <path d="M1560 1240 L1230 1240 L1230 1120 L1254 1120" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <text x="1240" y="1234" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">fb</text>
 <path class="anim flow" d="M1456 1030 L1456 1068" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
-<path class="anim flow" d="M1456 1132 L1456 1170 L1620 1170" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
+<path class="anim flow" d="M1456 1132 L1456 1170 L1700 1170" fill="none" stroke="#fabd2f" stroke-width="2.5" stroke-linecap="round"/>
 </g>
 <g class="circuit" data-circuit="digital">
 <path d="M1860 1104 L1896 1120 L1860 1136 Z" fill="#1d2021" stroke="#b8bb26" stroke-width="2"/><circle cx="1901" cy="1120" r="5" fill="#1d2021" stroke="#b8bb26" stroke-width="2"/>
@@ -231,83 +251,4 @@
 <path d="M2300 1160 L2340 1160" fill="none" stroke="#83a598" stroke-width="2" stroke-linejoin="round"/>
 <text x="2344" y="1164" fill="#d3869b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="start">qb</text>
 <text x="2250" y="1222" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">DFF</text>
-</g>
-<g><rect x="260" y="680" width="560" height="150" rx="8" fill="#282828" stroke="#504945"/>
-<text x="272" y="700" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">FerroWave · .tran  vin+ step → vout</text>
-<path d="M330.0 708 V822" stroke="#32302f"/>
-<path d="M400.0 708 V822" stroke="#32302f"/>
-<path d="M470.0 708 V822" stroke="#32302f"/>
-<path d="M540.0 708 V822" stroke="#32302f"/>
-<path d="M610.0 708 V822" stroke="#32302f"/>
-<path d="M680.0 708 V822" stroke="#32302f"/>
-<path d="M750.0 708 V822" stroke="#32302f"/>
-<path d="M276 800 H420 V720 H804" fill="none" stroke="#a89984" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M276 800 H420 V720 H804" fill="none" stroke="#a89984" stroke-width="2"/>
-<path d="M276 800 H420 C440 800 450 706 470 708 C490 710 500 726 520 721 C540 717 560 721 600 720 H804" fill="none" stroke="#fabd2f" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M276 800 H420 C440 800 450 706 470 708 C490 710 500 726 520 721 C540 717 560 721 600 720 H804" fill="none" stroke="#fabd2f" stroke-width="2"/>
-<text x="810" y="818" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">t</text>
-</g>
-<g><rect x="1080" y="830" width="580" height="150" rx="8" fill="#282828" stroke="#504945"/>
-<text x="1092" y="850" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">FerroWave · .dc temp −40…125 °C  vref · VEB · ΔVBE</text>
-<path d="M1152.5 858 V972" stroke="#32302f"/>
-<path d="M1225.0 858 V972" stroke="#32302f"/>
-<path d="M1297.5 858 V972" stroke="#32302f"/>
-<path d="M1370.0 858 V972" stroke="#32302f"/>
-<path d="M1442.5 858 V972" stroke="#32302f"/>
-<path d="M1515.0 858 V972" stroke="#32302f"/>
-<path d="M1587.5 858 V972" stroke="#32302f"/>
-<path d="M1096 890 L1644 960" fill="none" stroke="#a89984" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1096 890 L1644 960" fill="none" stroke="#a89984" stroke-width="2"/>
-<path d="M1096 962 L1644 892" fill="none" stroke="#8ec07c" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1096 962 L1644 892" fill="none" stroke="#8ec07c" stroke-width="2"/>
-<path d="M1096 872 Q1370 860 1644 872" fill="none" stroke="#fabd2f" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1096 872 Q1370 860 1644 872" fill="none" stroke="#fabd2f" stroke-width="2"/>
-<text x="1650" y="968" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">T (°C)</text>
-</g>
-<g><rect x="260" y="1340" width="760" height="200" rx="8" fill="#282828" stroke="#504945"/>
-<text x="272" y="1360" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">FerroWave · .tran  sw · iL · vout</text>
-<path d="M355.0 1368 V1532" stroke="#32302f"/>
-<path d="M450.0 1368 V1532" stroke="#32302f"/>
-<path d="M545.0 1368 V1532" stroke="#32302f"/>
-<path d="M640.0 1368 V1532" stroke="#32302f"/>
-<path d="M735.0 1368 V1532" stroke="#32302f"/>
-<path d="M830.0 1368 V1532" stroke="#32302f"/>
-<path d="M925.0 1368 V1532" stroke="#32302f"/>
-<path d="M276 1412 H276 V1376 H319 V1412 H396 V1376 H439 V1412 H516 V1376 H559 V1412 H636 V1376 H679 V1412 H756 V1376 H799 V1412 H876 V1376 H919 V1412 H996" fill="none" stroke="#fe8019" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M276 1412 H276 V1376 H319 V1412 H396 V1376 H439 V1412 H516 V1376 H559 V1412 H636 V1376 H679 V1412 H756 V1376 H799 V1412 H876 V1376 H919 V1412 H996" fill="none" stroke="#fe8019" stroke-width="2"/>
-<path d="M276 1470 L319 1440 L396 1470 L439 1440 L516 1470 L559 1440 L636 1470 L679 1440 L756 1470 L799 1440 L876 1470 L919 1440 L996 1470" fill="none" stroke="#fabd2f" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M276 1470 L319 1440 L396 1470 L439 1440 L516 1470 L559 1440 L636 1470 L679 1440 L756 1470 L799 1440 L876 1470 L919 1440 L996 1470" fill="none" stroke="#fabd2f" stroke-width="2"/>
-<path d="M276 1515 Q297 1509 336 1511 T396 1515 Q417 1509 456 1511 T516 1515 Q537 1509 576 1511 T636 1515 Q657 1509 696 1511 T756 1515 Q777 1509 816 1511 T876 1515 Q897 1509 936 1511 T996 1515" fill="none" stroke="#8ec07c" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M276 1515 Q297 1509 336 1511 T396 1515 Q417 1509 456 1511 T516 1515 Q537 1509 576 1511 T636 1515 Q657 1509 696 1511 T756 1515 Q777 1509 816 1511 T876 1515 Q897 1509 936 1511 T996 1515" fill="none" stroke="#8ec07c" stroke-width="2"/>
-<text x="1010" y="1528" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">t</text>
-</g>
-<g><rect x="1180" y="1340" width="480" height="170" rx="8" fill="#282828" stroke="#504945"/>
-<text x="1192" y="1360" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">FerroWave · load step on vout</text>
-<path d="M1240.0 1368 V1502" stroke="#32302f"/>
-<path d="M1300.0 1368 V1502" stroke="#32302f"/>
-<path d="M1360.0 1368 V1502" stroke="#32302f"/>
-<path d="M1420.0 1368 V1502" stroke="#32302f"/>
-<path d="M1480.0 1368 V1502" stroke="#32302f"/>
-<path d="M1540.0 1368 V1502" stroke="#32302f"/>
-<path d="M1600.0 1368 V1502" stroke="#32302f"/>
-<path d="M1196 1480 H1360 V1450 H1644" fill="none" stroke="#a89984" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1196 1480 H1360 V1450 H1644" fill="none" stroke="#a89984" stroke-width="2"/>
-<path d="M1196 1400 H1360 L1372 1432 C1390 1440 1400 1404 1430 1398 C1450 1396 1470 1401 1500 1400 H1644" fill="none" stroke="#fabd2f" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1196 1400 H1360 L1372 1432 C1390 1440 1400 1404 1430 1398 C1450 1396 1470 1401 1500 1400 H1644" fill="none" stroke="#fabd2f" stroke-width="2"/>
-<text x="1650" y="1498" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">t</text>
-</g>
-<g><rect x="1820" y="1270" width="560" height="160" rx="8" fill="#282828" stroke="#504945"/>
-<text x="1832" y="1290" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start">FerroWave · digital  clk · q</text>
-<path d="M1890.0 1298 V1422" stroke="#32302f"/>
-<path d="M1960.0 1298 V1422" stroke="#32302f"/>
-<path d="M2030.0 1298 V1422" stroke="#32302f"/>
-<path d="M2100.0 1298 V1422" stroke="#32302f"/>
-<path d="M2170.0 1298 V1422" stroke="#32302f"/>
-<path d="M2240.0 1298 V1422" stroke="#32302f"/>
-<path d="M2310.0 1298 V1422" stroke="#32302f"/>
-<path d="M1836 1330 H1836 V1300 H1866 V1330 H1896 V1300 H1926 V1330 H1956 V1300 H1986 V1330 H2016 V1300 H2046 V1330 H2076 V1300 H2106 V1330 H2136 V1300 H2166 V1330 H2196 V1300 H2226 V1330 H2256 V1300 H2286 V1330 H2356" fill="none" stroke="#fe8019" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1836 1330 H1836 V1300 H1866 V1330 H1896 V1300 H1926 V1330 H1956 V1300 H1986 V1330 H2016 V1300 H2046 V1330 H2076 V1300 H2106 V1330 H2136 V1300 H2166 V1330 H2196 V1300 H2226 V1330 H2256 V1300 H2286 V1330 H2356" fill="none" stroke="#fe8019" stroke-width="2"/>
-<path d="M1836 1400 H1836 V1370 H1896 V1400 H1956 V1370 H2016 V1400 H2076 V1370 H2136 V1400 H2196 V1370 H2256 V1400 H2316 V1370 H2356" fill="none" stroke="#fabd2f" stroke-width="1.6" stroke-opacity="0.35"/>
-<path class="anim sweep" pathLength="1" d="M1836 1400 H1836 V1370 H1896 V1400 H1956 V1370 H2016 V1400 H2076 V1370 H2136 V1400 H2196 V1370 H2256 V1400 H2316 V1370 H2356" fill="none" stroke="#fabd2f" stroke-width="2"/>
-<text x="2370" y="1418" fill="#a89984" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">t</text>
 </g>

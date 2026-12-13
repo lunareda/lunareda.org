@@ -1,24 +1,48 @@
 // Home page: moves the camera over the circuit canvas as the visitor scrolls.
 //
-// Each section names the stop it shows with data-stop="x,y,scale" (canvas coordinates) and the
-// circuits to light up with data-focus. On the lite page the camera jumps from stop to stop with
-// no easing, and the CSS turns the animations off.
+// Each section names the part of the canvas it shows with data-box="left,top,right,bottom" (canvas
+// coordinates) and the circuits to light up with data-focus. The camera fits that box into the
+// space the section's panel leaves free, so a drawing never sits under the words. On the lite page
+// the camera jumps from stop to stop with no easing, and the CSS turns the animations off.
 (function () {
   "use strict";
+  var MARGIN = 24;
+  var MAX_SCALE = 1.15;
   var camera = document.querySelector("[data-camera]");
-  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-stop]"));
+  var stage = document.querySelector(".stage");
+  var nav = document.querySelector(".nav");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-box]"));
   if (!camera || sections.length === 0) return;
   var circuits = Array.prototype.slice.call(document.querySelectorAll("[data-circuit]"));
   var lite = window.FerroLite || { isOn: function () { return false; }, onChange: function () {} };
 
-  var stops = sections.map(function (s) {
-    var p = (s.getAttribute("data-stop") || "").split(",").map(Number);
-    var ok = p.length === 3 && p.every(function (n) { return isFinite(n); });
-    return ok ? { x: p[0], y: p[1], s: p[2] } : { x: 1200, y: 900, s: 0.5 };
+  var boxes = sections.map(function (s) {
+    var b = (s.getAttribute("data-box") || "").split(",").map(Number);
+    var ok = b.length === 4 && b.every(isFinite) && b[2] > b[0] && b[3] > b[1];
+    return ok ? b : [230, 300, 2400, 1550];
   });
-  var focus = sections.map(function (s) { return (s.getAttribute("data-focus") || "").split(/\s+/); });
+  var stops = [];
+  var focus = sections.map(function (s) { return (s.getAttribute("data-focus") || "").split(/\s+/).filter(Boolean); });
   var current = -1;
   var frame = 0;
+
+  // Where the camera rests for each section: canvas point x,y shown at screen point cx,cy.
+  function measure() {
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var top = (nav ? nav.offsetHeight : 0) + MARGIN;
+    stops = sections.map(function (section, i) {
+      var b = boxes[i];
+      var panel = section.querySelector(".panel");
+      var left = MARGIN;
+      var bottom = vh - MARGIN;
+      if (vw > 860) left = panel.offsetLeft + panel.offsetWidth + MARGIN;
+      else bottom = Math.max(top + 120, vh - panel.offsetHeight - 2 * MARGIN);
+      var right = vw - MARGIN;
+      var s = Math.min((right - left) / (b[2] - b[0]), (bottom - top) / (b[3] - b[1]), MAX_SCALE);
+      return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: s, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+    });
+  }
 
   function position() {
     // f is the section index plus how far the page has scrolled into it, from 0 to 1.
@@ -34,8 +58,6 @@
 
   function update() {
     frame = 0;
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
     var f = position();
     var a, b, t;
     if (lite.isOn()) {
@@ -49,18 +71,17 @@
       t = f - i;
       t = t * t * (3 - 2 * t);
     }
-    var narrow = vw < 760;
-    var s = (a.s + (b.s - a.s) * t) * (narrow ? 0.7 : 1);
-    var x = a.x + (b.x - a.x) * t;
-    var y = a.y + (b.y - a.y) * t;
-    var cx = narrow ? vw / 2 : vw * 0.66;
-    camera.setAttribute("transform", "translate(" + (cx - x * s).toFixed(1) + " " + (vh / 2 - y * s).toFixed(1) + ") scale(" + s.toFixed(3) + ")");
-    camera.style.transform = "translate(" + (cx - x * s).toFixed(1) + "px, " + (vh / 2 - y * s).toFixed(1) + "px) scale(" + s.toFixed(3) + ")";
+    var mix = function (k) { return a[k] + (b[k] - a[k]) * t; };
+    var s = mix("s");
+    var tx = (mix("cx") - mix("x") * s).toFixed(1);
+    var ty = (mix("cy") - mix("y") * s).toFixed(1);
+    camera.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + s.toFixed(3) + ")";
 
     var sec = Math.round(f);
     if (sec !== current) {
       current = sec;
       var on = focus[sec] || [];
+      if (stage) stage.classList.toggle("quiet", on.length === 0);
       circuits.forEach(function (c) {
         c.classList.toggle("on", on.indexOf(c.getAttribute("data-circuit")) >= 0);
       });
@@ -72,7 +93,15 @@
   }
 
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  lite.onChange(schedule);
+  function refit() {
+    measure();
+    schedule();
+  }
+
+  window.addEventListener("resize", refit);
+  lite.onChange(refit);
+  // Panels change height when the web fonts arrive.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  measure();
   update();
 })();

@@ -11,6 +11,7 @@ You need Node.js 22.23.4 or newer.
 npm ci            # install
 npm run dev       # local preview with live reload
 npm run check     # build into dist/ and check links, outside requests and page sizes
+npm run waves     # redraw the waveforms from ngspice (only after changing sim/; needs ngspice)
 ```
 
 ## How it is put together
@@ -18,12 +19,16 @@ npm run check     # build into dist/ and check links, outside requests and page 
 - `src/pages/`: one file per page. `src/layouts/Base.astro` holds the head, navigation and footer.
 - `src/drawings/`: the circuits as SVG. `canvas.svg` is the moving background on the home page;
   `hero-*.svg` is the app window in the hero. Every circuit is drawn to be electrically correct.
+- `sim/`: one ngspice netlist per circuit. `scripts/plot-waves.mjs` runs them and writes
+  `waves.svg` and `hero-waveform.svg`; do not edit those two by hand. When a circuit changes,
+  change its netlist too.
 - `src/styles/site.css`: the Oxide theme. Colours come from FerroSchem's own dark theme and canvas
   palette.
 - `src/scripts/`: small scripts, no frameworks. `lite.js` runs before the first paint and picks
   the full or the lite page; `home.js` moves the camera over the circuits as you scroll.
-- `src/assets/fonts/`: Inter, Space Grotesk and JetBrains Mono, hosted with the site (SIL Open
-  Font License 1.1, texts in `public/licenses/`).
+- `src/assets/fonts/`: Inter for text and headings, JetBrains Mono for code and labels, hosted with
+  the site (SIL Open Font License 1.1, texts in `public/licenses/`). Space Grotesk is kept there but
+  not used.
 
 ## The lite page
 
@@ -41,7 +46,7 @@ and memory signals exist only in Chromium browsers; core count and reduced motio
 - [ ] Set up docs.ferroeda.org with Starlight.
 - [ ] Register ferroeda.org, add `public/CNAME`, make the repository public, switch on GitHub
       Pages and run the deploy workflow.
-- [ ] Replace the placeholder logo.
+- [x] Replace the placeholder logo.
 
 ## Licence
 

@@ -1,0 +1,20 @@
+* Hero window: five-transistor amplifier as a unity-gain buffer, driving CL
+* Draws src/drawings/hero-schematic.svg. Device names and nets match the sheet.
+.model nch nmos(level=1 vto=0.5 kp=200u lambda=0.05 tox=4n cgso=0.3n cgdo=0.3n)
+.model pch pmos(level=1 vto=-0.5 kp=80u lambda=0.05 tox=4n cgso=0.3n cgdo=0.3n)
+VDD vdd 0 1.8
+VB vbias 0 0.7
+VIN vin 0 pwl(0 0.9 750n 0.9 755n 1.3 3u 1.3 3.005u 0.9)
+M3 d1 d1 vdd vdd pch w=10u l=1u
+M4 vout d1 vdd vdd pch w=10u l=1u
+M1 d1 vin tail 0 nch w=10u l=1u
+M2 vout vout tail 0 nch w=10u l=1u
+M5 tail vbias 0 0 nch w=5u l=1u
+CL vout 0 25p
+.control
+set wr_singlescale
+tran 2n 5u 0 2n
+wrdata hero.txt v(vin) v(vout)
+quit
+.endc
+.end

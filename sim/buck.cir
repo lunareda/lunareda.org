@@ -1,0 +1,21 @@
+* Synchronous step-down stage in steady state
+* The PWM controller is represented by its two gate drives at a fixed duty cycle.
+.model swn nmos(level=1 vto=0.8 kp=200u lambda=0.01)
+.model swp pmos(level=1 vto=-0.8 kp=80u lambda=0.01)
+VIN vin 0 5
+VHS hs 0 pulse(5 0 0 5n 5n 355n 1u)
+VLS ls 0 pulse(5 0 985n 5n 5n 380n 1u)
+MP sw hs vin vin swp w=100m l=0.5u
+MN sw ls 0 0 swn w=100m l=0.5u
+L1 sw vout 2.2u ic=0.75
+COUT vout 0 22u ic=1.81
+RLOAD vout 0 1.8
+R1 vout fb 20k
+R2 fb 0 10k
+.control
+set wr_singlescale
+tran 2n 606u 600u 2n uic
+wrdata buck.txt v(sw) i(L1) v(vout)
+quit
+.endc
+.end

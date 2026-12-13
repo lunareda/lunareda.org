@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro build && node scripts/check-site.mjs"
+    "check": "astro build && node scripts/check-site.mjs",
+    "waves": "node scripts/plot-waves.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

@@ -1,10 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
 import { url, DOCS, REPO, WEBAPP } from "../lib/links";
-import canvas from "../drawings/canvas.svg?raw";
-import waves from "../drawings/waves.svg?raw";
-import heroSchematic from "../drawings/hero-schematic.svg?raw";
-import heroWaveform from "../drawings/hero-waveform.svg?raw";
+
+// Real FerroSchem desktop windows, one per example circuit (from the FerroSchem examples
+// repository): each shows the circuit after Run, with its waveforms below. They sit on the moving
+// canvas at these boxes (canvas units, 4:3 like the screenshots). The small copy loads first and
+// stays on the lite page; home.js swaps in the full one on the full page.
+const shots = [
+  { circuit: "opamp", x: 230, y: 300 },
+  { circuit: "bandgap", x: 1080, y: 300 },
+  { circuit: "buck", x: 230, y: 960 },
+  { circuit: "ldo", x: 1080, y: 960 },
+  { circuit: "digital", x: 1930, y: 960 },
+];
+const W = 760;
+const H = 570;
 ---
 <Base title="FerroEDA: open-source EDA, forged in Rust" description="FerroSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
 <div class="stage quiet" aria-hidden="true">
@@ -12,13 +22,17 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
     <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.2" fill="#32302f"/></pattern></defs>
     <g class="camera" data-camera>
       <rect x="-3000" y="-3000" width="9000" height="8000" fill="url(#grid)"/>
-<Fragment set:html={canvas} />
-<Fragment set:html={waves} />
+      {shots.map((s) => (
+        <g class="circuit" data-circuit={s.circuit}>
+          <rect x={s.x - 1} y={s.y - 1} width={W + 2} height={H + 2} rx="6" fill="#1d2021" stroke="#504945" stroke-width="2" />
+          <image x={s.x} y={s.y} width={W} height={H} href={url(`img/home/${s.circuit}-640.webp`)} data-lite={url(`img/home/${s.circuit}-640.webp`)} data-full={url(`img/home/${s.circuit}-1280.webp`)} />
+        </g>
+      ))}
     </g>
   </svg>
 </div>
 
-<section class="home-section hero" aria-labelledby="hero-title" data-box="230,300,900,840" data-focus="">
+<section class="home-section hero" aria-labelledby="hero-title" data-box="230,300,990,870" data-focus="">
   <div class="panel">
     <p class="kicker">FerroSchem 0.1.0 · free and open source</p>
     <h1 id="hero-title">Open-source EDA, forged in Rust.</h1>
@@ -29,25 +43,12 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
     </div>
     <p class="platforms">Windows · macOS · Linux · Web · Phone browsers</p>
   </div>
-  <div class="app-window" role="img" aria-label="FerroSchem window with a transistor-level amplifier on the sheet and its simulated step response below">
-    <div class="app-titlebar"><i style="background:#fb4934"></i><i style="background:#fabd2f"></i><i style="background:#b8bb26"></i><span>FerroSchem · sheet1.fsch</span></div>
-    <div class="app-body">
-      <div class="app-tools"><i></i><i></i><i></i><i></i></div>
-      <div class="app-canvas">
-        <svg viewBox="0 0 560 340">
-<Fragment set:html={heroSchematic} />
-        </svg>
-        <div class="app-pane-label">FerroWave · .tran</div>
-        <svg viewBox="0 0 560 120">
-<Fragment set:html={heroWaveform} />
-        </svg>
-      </div>
-    </div>
-    <div class="app-status"><span>6 instances · 7 nets</span><b>ERC clean</b></div>
-  </div>
+  <figure class="app-window">
+    <img src={url("img/home/hero-1280.webp")} srcset={`${url("img/home/hero-640.webp")} 640w, ${url("img/home/hero-1280.webp")} 1280w`} sizes="(min-width: 1100px) 640px, 100vw" width="1280" height="960" alt="FerroSchem window with a transistor-level amplifier on the sheet and its simulated step response below" decoding="async" />
+  </figure>
 </section>
 
-<section class="home-section" aria-labelledby="s-schem" data-box="1080,300,1870,1010" data-focus="bandgap">
+<section class="home-section" aria-labelledby="s-schem" data-box="1080,300,1840,870" data-focus="bandgap">
   <div class="panel">
     <p class="kicker">FerroSchem · schematic capture</p>
     <h2 id="s-schem">Schematics in plain text, xschem files included.</h2>
@@ -58,7 +59,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="s-wave" data-box="250,1020,1045,1550" data-focus="buck">
+<section class="home-section" aria-labelledby="s-wave" data-box="230,960,990,1530" data-focus="buck">
   <div class="panel">
     <p class="kicker">FerroWave · waveform viewer</p>
     <h2 id="s-wave">Click a net, see its waveform.</h2>
@@ -69,7 +70,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="s-digital" data-box="1815,1080,2400,1440" data-focus="digital">
+<section class="home-section" aria-labelledby="s-digital" data-box="1930,960,2690,1530" data-focus="digital">
   <div class="panel">
     <p class="kicker">Digital and mixed signal</p>
     <h2 id="s-digital">Verilog and VHDL on the same sheet.</h2>
@@ -80,7 +81,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="s-pdk" data-box="1170,1010,1810,1520" data-focus="ldo">
+<section class="home-section" aria-labelledby="s-pdk" data-box="1080,960,1840,1530" data-focus="ldo">
   <div class="panel">
     <p class="kicker">Open-source PDKs</p>
     <h2 id="s-pdk">Bring your PDK.</h2>
@@ -91,7 +92,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="s-layout" data-box="230,300,900,840" data-focus="opamp">
+<section class="home-section" aria-labelledby="s-layout" data-box="230,300,990,870" data-focus="opamp">
   <div class="panel">
     <p class="kicker">Layout checks</p>
     <h2 id="s-layout">Check the layout against your schematic.</h2>
@@ -102,7 +103,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="s-auto" data-box="1080,300,1870,1010" data-focus="">
+<section class="home-section" aria-labelledby="s-auto" data-box="1080,300,1840,870" data-focus="">
   <div class="panel">
     <p class="kicker">Automation</p>
     <h2 id="s-auto">Script it, or bring your own AI agent.</h2>
@@ -113,7 +114,7 @@ import heroWaveform from "../drawings/hero-waveform.svg?raw";
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="s-get" data-box="230,300,2400,1550" data-focus="opamp bandgap buck ldo digital">
+<section class="home-section" aria-labelledby="s-get" data-box="230,300,2690,1530" data-focus="opamp bandgap buck ldo digital">
   <div class="panel">
     <p class="kicker">Version 0.1.0</p>
     <h2 id="s-get">Free and open source.</h2>

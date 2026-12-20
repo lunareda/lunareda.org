@@ -142,24 +142,13 @@ main { display: block; }
 .home-section.hero { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding-top: 32px; padding-bottom: 32px; }
 .platforms { font: 13px var(--font-mono); color: var(--muted); }
 
-/* app window in the hero */
+/* app window in the hero: a real FerroSchem screenshot */
 .app-window {
-  display: flex; flex-direction: column; min-width: 0;
+  margin: 0; align-self: center; min-width: 0;
   background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: var(--radius);
   overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
 }
-.app-titlebar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--bg-raised); border-bottom: 1px solid var(--line); }
-.app-titlebar i { width: 11px; height: 11px; border-radius: 50%; }
-.app-titlebar span { margin-left: 12px; font: 12px var(--font-mono); color: var(--muted); }
-.app-body { display: flex; flex: 1; }
-.app-tools { width: 40px; flex: none; border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 14px; }
-.app-tools i { width: 18px; height: 18px; border-radius: 4px; border: 2px solid #665c54; }
-.app-tools i:first-child { background: var(--accent); border-color: var(--accent); }
-.app-canvas { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); }
-.app-canvas svg { display: block; width: 100%; height: auto; }
-.app-pane-label { border-top: 1px solid var(--line); padding: 6px 12px; font: 11px var(--font-mono); color: var(--muted); background: var(--bg-soft); }
-.app-status { height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: var(--bg-raised); border-top: 1px solid var(--line); font: 11px var(--font-mono); color: var(--muted); }
-.app-status b { color: var(--symbol); font-weight: 400; }
+.app-window img { display: block; width: 100%; height: auto; }
 
 /* ---------- animation (off in lite and with reduced motion) ---------- */
 @keyframes flow { to { stroke-dashoffset: -32; } }

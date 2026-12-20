@@ -17,15 +17,20 @@ npm run waves     # redraw the waveforms from ngspice (only after changing sim/;
 ## How it is put together
 
 - `src/pages/`: one file per page. `src/layouts/Base.astro` holds the head, navigation and footer.
-- `src/drawings/`: the circuits as SVG. `canvas.svg` is the moving background on the home page;
-  `hero-*.svg` is the app window in the hero. Every circuit is drawn to be electrically correct.
-- `sim/`: one ngspice netlist per circuit. `scripts/plot-waves.mjs` runs them and writes
-  `waves.svg` and `hero-waveform.svg`; do not edit those two by hand. When a circuit changes,
-  change its netlist too.
+- `public/img/home/`: real FerroSchem desktop screenshots on the home page: the hero window and one
+  per circuit on the moving background, each in a 640 px copy (loaded first, and kept on the lite
+  page) and a 1280 px copy. They come from the FerroSchem examples repository: each is that
+  example's showcase testbench after Run, descended into the circuit, in a 1280 x 960 window,
+  converted with `cwebp -q 80 -m 6` (and `-resize 640 0` for the small copy).
+- `src/drawings/`: the amplifier drawn as SVG (`hero-*.svg`) for the FerroSchem and FerroWave
+  pages, drawn to be electrically correct.
+- `sim/`: the ngspice netlist of that amplifier. `scripts/plot-waves.mjs` runs it and writes
+  `hero-waveform.svg`; do not edit that file by hand. When the circuit changes, change its
+  netlist too.
 - `src/styles/site.css`: the Oxide theme. Colours come from FerroSchem's own dark theme and canvas
   palette.
 - `src/scripts/`: small scripts, no frameworks. `lite.js` runs before the first paint and picks
-  the full or the lite page; `home.js` moves the camera over the circuits as you scroll.
+  the full or the lite page; `home.js` moves the camera over the circuits as you scroll and swaps in the sharp screenshots.
 - `src/assets/fonts/`: Inter for text and headings, JetBrains Mono for code and labels, hosted with
   the site (SIL Open Font License 1.1, texts in `public/licenses/`). Space Grotesk is kept there but
   not used.

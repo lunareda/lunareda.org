@@ -1,4 +1,5 @@
-// Home page: moves the camera over the circuit canvas as the visitor scrolls.
+// Home page: moves the camera over the circuit canvas as the visitor scrolls, and picks the size
+// of the FerroSchem screenshots on it.
 //
 // Each section names the part of the canvas it shows with data-box="left,top,right,bottom" (canvas
 // coordinates) and the circuits to light up with data-focus. The camera fits that box into the
@@ -14,6 +15,7 @@
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-box]"));
   if (!camera || sections.length === 0) return;
   var circuits = Array.prototype.slice.call(document.querySelectorAll("[data-circuit]"));
+  var shots = Array.prototype.slice.call(document.querySelectorAll("image[data-full]"));
   var lite = window.FerroLite || { isOn: function () { return false; }, onChange: function () {} };
 
   var boxes = sections.map(function (s) {
@@ -98,10 +100,21 @@
     schedule();
   }
 
+  // The screenshots start as small copies; the full page swaps in the sharp ones.
+  function pickShots() {
+    var on = lite.isOn();
+    shots.forEach(function (img) {
+      var want = img.getAttribute(on ? "data-lite" : "data-full");
+      if (want && img.getAttribute("href") !== want) img.setAttribute("href", want);
+    });
+  }
+
   window.addEventListener("resize", refit);
   lite.onChange(refit);
+  lite.onChange(pickShots);
   // Panels change height when the web fonts arrive.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   measure();
   update();
+  pickShots();
 })();

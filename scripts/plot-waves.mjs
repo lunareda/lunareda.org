@@ -1,7 +1,8 @@
 // Draws the waveforms on the site from real ngspice runs.
 //
-// Each plot has a netlist in sim/ that matches the circuit drawn next to it. This script runs
-// ngspice on every netlist and writes the results as SVG into src/drawings/. The SVG files are
+// Each plot has a netlist in sim/ that matches the circuit drawn next to it (the amplifier on the
+// FerroSchem and FerroWave pages). This script runs ngspice on it and writes the result as SVG
+// into src/drawings/. The SVG files are
 // committed, so building the site does not need ngspice. Run `npm run waves` after changing a
 // netlist or a plot below.
 import { execFileSync } from "node:child_process";
@@ -13,7 +14,6 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const ORANGE = "#fe8019";
 const AMBER = "#fabd2f";
-const GREEN = "#8ec07c";
 const GREY = "#a89984";
 const GRID = "#32302f";
 
@@ -91,26 +91,6 @@ function draw(data, plot) {
   return out;
 }
 
-/** A FerroWave panel on the home page canvas, lit together with the circuit it belongs to. */
-function panel({ circuit, sim, title, box, scale, legend, axis = [], ...plot }) {
-  const [x, y, w, h] = box;
-  const out = [
-    `<g class="circuit" data-circuit="${circuit}">`,
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#282828" stroke="#504945"/>`,
-    text(x + 12, y + 20, GREY, 12, "start", title),
-  ];
-  let lx = x + 12 + (title.length + 2) * 7.2;
-  for (const [name, color] of legend) {
-    out.push(text(lx, y + 20, color, 12, "start", name));
-    lx += (name.length + 2) * 7.2;
-  }
-  if (scale) out.push(text(x + w - 12, y + 20, GREY, 11, "end", scale));
-  out.push(...draw(simulate(sim), { x0: x + 16, x1: x + w - 16, top: y + 30, bottom: y + h - 8, bg: "#282828", ...plot }));
-  for (const [ax, anchor, label] of axis) out.push(text(ax, y + h - 10, GREY, 11, anchor, label));
-  out.push("</g>");
-  return out;
-}
-
 const hero = [
   `<rect width="560" height="120" fill="#1d2021"/>`,
   text(16, 16, ORANGE, 11, "start", "vin"),
@@ -125,53 +105,7 @@ const hero = [
   }),
 ];
 
-const waves = [
-  ...panel({
-    circuit: "opamp", sim: "opamp", title: "FerroWave · .tran", scale: "50 ns/div", box: [260, 680, 600, 150],
-    legend: [["vin", GREY], ["vout", AMBER]], div: 50e-9,
-    traces: [
-      { col: 1, color: GREY, lane: [728, 806], range: [0.8, 0.9] },
-      { col: 2, color: AMBER, lane: [728, 806], range: [0.8, 0.9] },
-    ],
-  }),
-  ...panel({
-    circuit: "bandgap", sim: "bandgap", title: "FerroWave · .dc temp", scale: "0 to 1.4 V", box: [1080, 830, 780, 170],
-    legend: [["vref", AMBER], ["veb3", GREY], ["vref−veb3", GREEN]], div: 20,
-    axis: [[1096, "start", "−40 °C"], [1844, "end", "125 °C"]],
-    traces: [
-      { col: 2, color: GREY, lane: [862, 978], range: [0, 1.4] },
-      { col: 3, color: GREEN, lane: [862, 978], range: [0, 1.4] },
-      { col: 1, color: AMBER, lane: [862, 978], range: [0, 1.4] },
-    ],
-  }),
-  ...panel({
-    circuit: "buck", sim: "buck", title: "FerroWave · .tran", scale: "1 µs/div", box: [260, 1340, 770, 200],
-    legend: [["sw", ORANGE], ["i(L1)", AMBER], ["vout", GREEN]], div: 1e-6,
-    traces: [
-      { col: 1, color: ORANGE, lane: [1376, 1420] },
-      { col: 2, color: AMBER, lane: [1436, 1472] },
-      { col: 3, color: GREEN, lane: [1492, 1520] },
-    ],
-  }),
-  ...panel({
-    circuit: "ldo", sim: "ldo", title: "FerroWave · .tran", scale: "5 µs/div", box: [1180, 1340, 600, 170],
-    legend: [["vout", AMBER], ["i(ILOAD)", GREY]], div: 5e-6,
-    traces: [
-      { col: 1, color: AMBER, lane: [1380, 1430] },
-      { col: 2, color: GREY, lane: [1452, 1490] },
-    ],
-  }),
-  ...panel({
-    circuit: "digital", sim: "digital", title: "FerroWave · .tran", scale: "20 ns/div", box: [1830, 1270, 560, 160],
-    legend: [["clk", ORANGE], ["q", AMBER]], div: 20e-9,
-    traces: [
-      { col: 1, color: ORANGE, lane: [1308, 1344] },
-      { col: 2, color: AMBER, lane: [1370, 1406] },
-    ],
-  }),
-];
-
-for (const [file, lines] of [["hero-waveform.svg", hero], ["waves.svg", waves]]) {
+for (const [file, lines] of [["hero-waveform.svg", hero]]) {
   const body = lines.join("\n") + "\n";
   writeFileSync(join(ROOT, "src/drawings", file), body);
   console.log(`${file}: ${body.length} bytes`);

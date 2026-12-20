@@ -6,7 +6,7 @@
 // data. A choice made with the "Lite page" button wins and is remembered on this device.
 //
 // What each signal covers: navigator.connection (saveData, effectiveType, downlink) and
-// navigator.deviceMemory exist only in Chromium browsers; hardwareConcurrency and
+// navigator.deviceMemory exist only in some browsers; hardwareConcurrency and
 // prefers-reduced-motion work everywhere; prefers-reduced-data is experimental. No browser says
 // whether a connection is metered, so Data Saver is the closest sign.
 (function () {

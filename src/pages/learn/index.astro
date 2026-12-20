@@ -1,31 +1,102 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import { readFileSync } from "node:fs";
+import { url, DOCS, REPO, WEBAPP } from "../../lib/links";
+import { PLAYLIST, videoUrl } from "../../lib/playlist.mjs";
+
+// Written by scripts/fetch-videos.mjs before the build; thumbnails are copies in public/videos/.
+let videos: { id: string; title: string }[] = [];
+try {
+  videos = JSON.parse(readFileSync("src/data/videos.json", "utf8"));
+} catch {
+  videos = [];
+}
 ---
-<Base title="Learn FerroSchem and FerroWave" description="Video tutorials and docs for FerroSchem and FerroWave, from a first schematic to simulation, netlisting and scripting." section="learn">
+<Base title="Learn FerroSchem and FerroWave" description="Guides and docs for FerroSchem, FerroWave and FerroLayout, from a first schematic to simulation, netlisting, layout checks and scripting." section="learn">
 <div class="page">
   <header class="page-head">
     <p class="kicker">Learn</p>
     <h1>From first wire to first waveform.</h1>
-    <p class="lead">Short video tutorials walk through real work in FerroSchem and FerroWave. The first ones arrive with the release on 29 December 2026.</p>
+    <p class="lead">The <a href={DOCS}>docs</a> walk through real work in FerroSchem and FerroWave, from installing the app to checking a layout. The fastest way to try it is the <a href={WEBAPP}>web app</a>: open it and start from one of the built-in examples.</p>
   </header>
 
   <section class="section-title" aria-labelledby="videos">
     <h2 id="videos">Video tutorials</h2>
-    <p class="muted">Videos open on YouTube, so nothing loads on this page until you choose one.</p>
+  </section>
+  {videos.length > 0 ? (
+    <>
+      <div class="grid">
+        {videos.map((v) => (
+          <article class="card video">
+            <a href={videoUrl(v.id)}>
+              <img src={`/videos/${v.id}.jpg`} alt="" width="480" height="270" loading="lazy" />
+              <h3>{v.title}</h3>
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="more"><a href={PLAYLIST}>The whole playlist on YouTube</a></p>
+    </>
+  ) : (
+    <div class="grid">
+      <article class="card"><h3>Watch and follow along</h3><p>Short videos on installing FerroSchem, drawing and simulating a first circuit, PDKs, waveforms and layout checks.</p><p><a href={PLAYLIST}>Open the playlist on YouTube</a></p></article>
+    </div>
+  )}
+
+  <section class="section-title" aria-labelledby="start">
+    <h2 id="start">Start here</h2>
   </section>
   <div class="grid">
-    <article class="card"><p class="kicker">01</p><h3>Install and draw your first schematic</h3><p>Place devices, wire them and save a sheet.</p><p class="mono muted">Coming 29 December</p></article>
-    <article class="card"><p class="kicker">02</p><h3>Simulate and plot in FerroWave</h3><p>Run a transient analysis and measure it with cursors.</p><p class="mono muted">Coming 29 December</p></article>
-    <article class="card"><p class="kicker">03</p><h3>Open an existing xschem project</h3><p>Bring in your sheets, symbols and PDK libraries.</p><p class="mono muted">Coming 29 December</p></article>
-    <article class="card"><p class="kicker">04</p><h3>Netlist to SPICE, Verilog and VHDL</h3><p>Hierarchy, buses and what ends up in each netlist.</p><p class="mono muted">Coming soon</p></article>
-    <article class="card"><p class="kicker">05</p><h3>Script your flow</h3><p>Automate edits and runs from Python, Lua or Tcl.</p><p class="mono muted">Coming soon</p></article>
-    <article class="card"><p class="kicker">06</p><h3>Work with your own AI agent</h3><p>Connect an agent, review its edits and undo in one step.</p><p class="mono muted">Coming soon</p></article>
+    <article class="card"><p class="kicker">01</p><h3>Install</h3><p>Download FerroSchem for Windows, macOS or Linux, use it in the browser, or build it from source.</p><p><a href={DOCS + "install/"}>Install FerroSchem</a></p></article>
+    <article class="card"><p class="kicker">02</p><h3>Your first schematic</h3><p>Draw a CMOS inverter, check it, simulate it and read the result.</p><p><a href={DOCS + "start/first-schematic/"}>Draw your first schematic</a></p></article>
+    <article class="card"><p class="kicker">03</p><h3>Simulate and plot</h3><p>Run operating point, DC, transient and AC analyses and measure them in FerroWave.</p><p><a href={DOCS + "guides/simulation/"}>Simulate with ngspice</a></p></article>
   </div>
 
-  <section class="panel" aria-labelledby="docs">
-    <h2 id="docs">Docs and the handbook</h2>
-    <p>The <a href={DOCS}>docs</a> cover every command and file format. The handbook explains the ideas behind them, from what schematic capture is to how FerroSchem is built in Rust, written for people learning both.</p>
+  <section class="section-title" aria-labelledby="guides">
+    <h2 id="guides">Guides</h2>
+  </section>
+  <div class="grid">
+    <article class="card"><h3>Work with xschem files</h3><p>Open xschem schematics and symbols, use their libraries and save back to xschem.</p><p><a href={DOCS + "guides/xschem/"}>Read the guide</a></p></article>
+    <article class="card"><h3>Set up a PDK</h3><p>Use the open-source SKY130, GF180MCU and IHP SG13G2 PDKs.</p><p><a href={DOCS + "guides/pdks/"}>Read the guide</a></p></article>
+    <article class="card"><h3>Read waveforms</h3><p>Plot results, measure with cursors and compare corners in FerroWave.</p><p><a href={DOCS + "guides/ferrowave/"}>Read the guide</a></p></article>
+    <article class="card"><h3>Check a layout</h3><p>Run DRC, LVS and parasitic extraction on a GDSII or Magic layout.</p><p><a href={DOCS + "guides/layout/"}>Read the guide</a></p></article>
+    <article class="card"><h3>Use your own AI agent</h3><p>Connect an agent over MCP or use the built-in assistant, and review every edit.</p><p><a href={DOCS + "guides/agents/"}>Read the guide</a></p></article>
+    <article class="card"><h3>Phone and tablet</h3><p>The touch gestures and the phone layout of the web app.</p><p><a href={DOCS + "guides/phone/"}>Read the guide</a></p></article>
+  </div>
+
+  <section class="section-title" aria-labelledby="reference">
+    <h2 id="reference">Reference</h2>
+  </section>
+  <div class="grid">
+    <article class="card"><h3>Command line</h3><p>Render, netlist, check, convert and simulate without opening the app.</p><p><a href={DOCS + "reference/cli/"}>ferroschem-cli</a></p></article>
+    <article class="card"><h3>Commands</h3><p>Every command the app, the command line, scripts and agents share.</p><p><a href={DOCS + "reference/commands/"}>All commands</a></p></article>
+    <article class="card"><h3>File formats</h3><p>FerroSchem's own <code>.fsch</code> and <code>.fsym</code>, and the xschem files it reads and writes.</p><p><a href={DOCS + "reference/file-formats/"}>File formats</a></p></article>
+    <article class="card"><h3>Keyboard shortcuts</h3><p>Every key the canvas and the waveform plot respond to.</p><p><a href={DOCS + "reference/shortcuts/"}>Shortcuts</a></p></article>
+  </div>
+
+  <section class="panel" aria-labelledby="worked">
+    <h2 id="worked">A worked design.</h2>
+    <p>The FerroSchem repository holds a <a href={REPO + "/tree/main/tutorial/sky130-buck-converter"}>SKY130 buck converter workspace</a>: transistor characterisation, corners, FerroWave probing and mixed-signal simulation with a digital control block, written up as a tutorial and progress log.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="help">
+    <h2 id="help">Stuck?</h2>
+    <p>Ask a question or report a problem on <a href={REPO + "/issues"}>GitHub</a>.</p>
   </section>
 </div>
 </Base>
+
+<style>
+  .video a { display: block; text-decoration: none; color: inherit; }
+  .video img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  .video h3 { margin: 0; }
+  .more { margin-top: 0.8rem; }
+</style>

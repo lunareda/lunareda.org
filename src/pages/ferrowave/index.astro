@@ -1,17 +1,18 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import { url, FERROWAVE_REPO } from "../../lib/links";
 import heroWaveform from "../../drawings/hero-waveform.svg?raw";
 ---
-<Base title="FerroWave: open-source waveform viewer" description="FerroWave plots simulation results from ngspice: transient, DC sweeps and Bode plots, analog and digital, with cursors and overlays across corners." section="ferrowave">
+<Base title="FerroWave: open-source waveform viewer" description="FerroWave plots simulation results from ngspice and digital simulators: transient, DC sweeps and Bode plots, SPICE raw, VCD and FST files, with cursors and overlays across corners." section="ferrowave">
 <div class="page">
   <header class="page-head">
     <p class="kicker">FerroWave</p>
     <h1>See every node switch.</h1>
     <p class="lead">FerroWave plots what your simulator gives back, fast enough to stay out of your way. Probe a net on the schematic and its waveform is there.</p>
-    <p class="muted">For the 29 December release, FerroWave comes built into FerroSchem. A standalone download follows.</p>
+    <p class="muted">FerroWave is built into FerroSchem. It is also a standalone app and a set of Rust libraries in its own repository.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download FerroSchem with FerroWave</a>
+      <a class="btn" href={FERROWAVE_REPO}>FerroWave on GitHub</a>
     </div>
   </header>
 
@@ -23,16 +24,22 @@ import heroWaveform from "../../drawings/hero-waveform.svg?raw";
 
   <ul class="feature-list">
     <li><strong>Every analysis.</strong> Operating point, DC sweeps, transient, and AC as Bode plots in decibels and degrees.</li>
-    <li><strong>Analog and digital.</strong> Voltages, currents and logic signals on the same time axis.</li>
-    <li><strong>Cursors.</strong> Place cursors to read values, deltas and timing between edges.</li>
+    <li><strong>Analog and digital.</strong> Voltages, currents and logic signals on the same time axis. Opens SPICE <code>.raw</code> files and VCD and FST files from digital simulators.</li>
+    <li><strong>Cursors and measurements.</strong> Place cursors to read values, deltas and timing between edges, and add measurements, trace expressions and a spectrum view.</li>
     <li><strong>Corners side by side.</strong> Overlay runs from several corners or sweeps on one plot.</li>
-    <li><strong>Big results.</strong> Raw files stream in, and only the signals you plot are kept in memory.</li>
-    <li><strong>From your scripts.</strong> Load results into NumPy with the Python package.</li>
+    <li><strong>Big results.</strong> Raw files stream in, and only the signals you plot are kept in memory. A file the simulator is still writing is followed as it grows.</li>
+    <li><strong>Keep and share a view.</strong> Notes and saved views, and export as SVG, PNG or CSV.</li>
+    <li><strong>From your scripts.</strong> Load results into NumPy with FerroSchem's Python package.</li>
   </ul>
+
+  <section class="panel" aria-labelledby="wave-standalone">
+    <h2 id="wave-standalone">On its own.</h2>
+    <p>The standalone FerroWave app opens result files from the command line, the File menu or by drag and drop, and renders plots to SVG or PNG without a window. Build it from source from the <a href={FERROWAVE_REPO}>FerroWave repository</a>; its libraries are there too, for your own Rust programs.</p>
+  </section>
 
   <section class="panel" aria-labelledby="wave-learn">
     <h2 id="wave-learn">New to waveforms?</h2>
-    <p>The tutorials walk through a first simulation from schematic to plot. See <a href={url("learn/")}>Learn</a>.</p>
+    <p>The guides walk through a first simulation from schematic to plot. See <a href={url("learn/")}>Learn</a>.</p>
   </section>
 </div>
 </Base>

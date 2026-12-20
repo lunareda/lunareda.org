@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import { url, DOCS, FERROLAYOUT_REPO } from "../../lib/links";
+---
+<Base title="FerroLayout: open-source IC layout viewer" description="FerroLayout is a pure-Rust viewer for IC layouts in GDSII and Magic formats. It powers the layout viewer inside FerroSchem." section="ferrolayout">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">FerroLayout 0.1.0</p>
+    <h1>Look inside the layout.</h1>
+    <p class="lead">FerroLayout is a pure-Rust viewer for IC layouts. It powers the layout viewer in FerroSchem, where your DRC and LVS results open on the layout they came from.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn" href={FERROLAYOUT_REPO}>FerroLayout on GitHub</a>
+    </div>
+  </header>
+
+  <ul class="feature-list">
+    <li><strong>Layout files.</strong> Reads GDSII (also gzipped) and Magic layouts, KLayout layer properties, and KLayout marker databases.</li>
+    <li><strong>Cells and layers.</strong> Browse the cell hierarchy and a searchable layer list, and switch display modes to see routing, devices or the PDK's own layer colours.</li>
+    <li><strong>Open PDKs.</strong> Layer profiles for SKY130, GF180MCU and IHP SG13G2.</li>
+    <li><strong>Tools.</strong> Rulers, net tracing, gates and cross sections.</li>
+    <li><strong>Check results.</strong> DRC markers shown on the layout.</li>
+    <li><strong>Headless.</strong> Summarise a layout or render it to SVG or PNG from the command line.</li>
+  </ul>
+
+  <section class="panel" aria-labelledby="layout-use">
+    <h2 id="layout-use">Where to use it.</h2>
+    <p>In FerroSchem, open a layout from the Start page or from the layout check panels. FerroLayout's own desktop viewer and its Rust libraries are in the <a href={FERROLAYOUT_REPO}>FerroLayout repository</a>, to build from source. See the <a href={DOCS + "guides/layout/"}>layout guide</a> for running the checks.</p>
+    <p class="muted">FerroLayout is a viewer today: it shows layouts but does not edit them.</p>
+  </section>
+</div>
+</Base>

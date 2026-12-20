@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import { url, REPO, ISSUES, WEBAPP } from "../../lib/links";
+---
+<Base title="Privacy · FerroEDA" description="FerroEDA's website and FerroSchem collect no personal data: no accounts, no analytics, no tracking." section="privacy">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Privacy</p>
+    <h1>Nothing about you is collected.</h1>
+    <p class="lead">FerroEDA has no accounts, no analytics, no advertising and no crash reporting, on this website or in its apps.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="p-site">
+    <h2 id="p-site">This website</h2>
+    <p>The site loads nothing from other hosts: its fonts, scripts and styles come with it. It sets no cookies. If you use the "Lite page" button, your choice is kept in your browser's local storage so the next page remembers it; it never leaves your device.</p>
+    <p>The site is hosted on GitHub Pages, and GitHub may log visits as described in its own privacy statement.</p>
+    <p>The video thumbnails on the Learn page are copies served from this site. A video link opens YouTube, where YouTube's own privacy policy applies.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="p-app">
+    <h2 id="p-app">FerroSchem</h2>
+    <p>FerroSchem sends nothing about you or your designs to the FerroSchem project. Your schematics, libraries, results, settings and undo history stay on your device: in your files and the app's settings folder on the desktop, and in your browser's storage for the <a href={WEBAPP}>web app</a>.</p>
+    <p>It connects to the internet only:</p>
+    <ul class="steps">
+      <li><strong>To check for updates</strong>, once a day in the desktop app. GitHub sees your network address and the app version. Turn it off in Preferences, Updates.</li>
+      <li><strong>For downloads you start</strong>, such as the SkyWater 130 nm library pack, model files you approve, and AI models, each from the address shown first.</li>
+      <li><strong>For AI features you set up.</strong> Your messages and the parts of the design the assistant reads go to the AI service you chose, under its own terms. Models on your own computer keep everything there. With "Show AI features" off, nothing is sent.</li>
+    </ul>
+    <p>AI service keys are kept in the system keychain on the desktop, and only in memory in the web app. The full text is in FerroSchem's <a href={REPO + "/blob/main/PRIVACY.md"}>PRIVACY.md</a>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="p-q">
+    <h2 id="p-q">Questions</h2>
+    <p>Open an issue on <a href={ISSUES}>GitHub</a>. See also <a href={url("about/#legal")}>licence and names</a>.</p>
+  </section>
+</div>
+</Base>

@@ -1,8 +1,13 @@
 name: Deploy to GitHub Pages
 
-# Manual for now: the repository is private, and GitHub Pages is switched on only once the
-# maintainers decide the site goes public. Then add `push: branches: [main]` here.
+# Every push to main publishes the site to GitHub Pages at ferroeda.org (custom domain set in
+# the repository's Pages settings; public/CNAME carries it too). A daily run picks up new
+# videos in the tutorial playlist. Can also be run by hand.
 on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions:

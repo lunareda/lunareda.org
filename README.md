@@ -1,6 +1,6 @@
 # ferroeda.org
 
-The website for FerroEDA: the home of FerroSchem and FerroWave. Built with
+The website for FerroEDA: the home of FerroSchem, FerroWave and FerroLayout. Built with
 [Astro](https://astro.build) as a fully static site.
 
 ## Work on it
@@ -35,18 +35,14 @@ npm run waves     # redraw the waveforms from ngspice (only after changing sim/;
 The lite page has no web fonts, no animation and no moving camera. It turns on by itself when the
 browser reports Data Saver, a slow connection, a low-memory or low-core device, or a request for
 reduced motion or reduced data, and the "Lite page" button in the header overrides it. Connection
-and memory signals exist only in Chromium browsers; core count and reduced motion work everywhere.
+and memory signals exist only in some browsers; core count and reduced motion work everywhere.
 
-## Before the 29 December 2026 release
+## Publishing
 
-- [ ] Point the download buttons at the release's own files once the build names are known
-      (`src/lib/links.ts`, `src/pages/download/`).
-- [ ] Link "Open in browser" to the hosted web app.
-- [ ] Add the YouTube links on the Learn page.
-- [ ] Set up docs.ferroeda.org with Starlight.
-- [ ] Register ferroeda.org, add `public/CNAME`, make the repository public, switch on GitHub
-      Pages and run the deploy workflow.
-- [x] Replace the placeholder logo.
+Every push to `main` builds the site (`npm run check`) and publishes it to GitHub Pages at
+ferroeda.org (`.github/workflows/deploy.yml`; the domain is in `public/CNAME` and the
+repository's Pages settings). The Download buttons open the latest FerroSchem release page
+(`src/lib/links.ts`). Video tutorials go on the Learn page when they are published.
 
 ## Licence
 
@@ -56,5 +52,5 @@ and memory signals exist only in Chromium browsers; core count and reduced motio
   Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
   "FerroEDA" and link to ferroeda.org when you reuse it.
 - **Fonts** in `src/assets/fonts/` keep their own SIL Open Font License, in `public/licenses/`.
-- The FerroEDA, FerroSchem and FerroWave names and the logo are covered by neither licence; they
+- The FerroEDA, FerroSchem, FerroWave and FerroLayout names and the logos are covered by neither licence; they
   follow the FerroEDA brand and trademark policy.

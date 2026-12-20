@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import { url, GITHUB, REPO, ISSUES } from "../../lib/links";
 ---
 <Base title="About FerroEDA" description="FerroEDA builds free, open-source tools for designing chips and circuits, written in Rust, for the desktop and the browser." section="about">
 <div class="page">
@@ -11,30 +11,31 @@ import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
   </header>
 
   <ul class="feature-list">
-    <li><strong>Never lose your work.</strong> The core is memory-safe Rust with no unsafe code, built not to crash on a bad file or an odd click.</li>
-    <li><strong>Desktop and web alike.</strong> The same tools run on Windows, macOS and Linux and in the browser through WebAssembly.</li>
+    <li><strong>Never lose your work.</strong> The core is memory-safe Rust with no unsafe code, built not to crash on a bad file or an odd click, with recovery and undo history to fall back on.</li>
+    <li><strong>Desktop and web alike.</strong> The same tools run on Windows, macOS and Linux and in the browser through WebAssembly, phones included.</li>
     <li><strong>People and agents share one set of commands.</strong> Anything you can click, a script or an AI agent can do too, with every AI edit shown for review first.</li>
-    <li><strong>Built on open standards.</strong> Made to work with open PDKs and the wider open-source EDA world.</li>
-    <li><strong>Learn by reading the code.</strong> Each feature comes with notes on the circuit idea and the Rust behind it.</li>
+    <li><strong>Built on open standards.</strong> Made to work with open PDKs and the wider open-source EDA world: xschem files, ngspice, Magic, KLayout, Netgen and open HDL simulators.</li>
+    <li><strong>Your data stays yours.</strong> No accounts and no tracking. See the <a href={url("privacy/")}>privacy notes</a>.</li>
   </ul>
 
   <section class="section-title" aria-labelledby="suite">
     <h2 id="suite">The suite</h2>
   </section>
   <div class="grid">
-    <article class="card"><h3>FerroSchem</h3><p>Schematic capture, simulation and netlisting.</p><p><a href={url("ferroschem/")}>More about FerroSchem</a></p></article>
-    <article class="card"><h3>FerroWave</h3><p>The waveform viewer, built into FerroSchem for now.</p><p><a href={url("ferrowave/")}>More about FerroWave</a></p></article>
+    <article class="card"><h3>FerroSchem</h3><p>Schematic capture, simulation, netlisting and layout checks.</p><p><a href={url("ferroschem/")}>More about FerroSchem</a></p></article>
+    <article class="card"><h3>FerroWave</h3><p>The waveform viewer, built into FerroSchem and also a standalone app.</p><p><a href={url("ferrowave/")}>More about FerroWave</a></p></article>
+    <article class="card"><h3>FerroLayout</h3><p>An IC layout viewer, the one inside FerroSchem.</p><p><a href={url("ferrolayout/")}>More about FerroLayout</a></p></article>
   </div>
 
   <section class="panel" aria-labelledby="involved">
     <h2 id="involved">Get involved</h2>
-    <p>FerroEDA is developed in the open on <a href={GITHUB}>GitHub</a>. Bug reports, ideas and pull requests are welcome.</p>
+    <p>FerroEDA is developed in the open on <a href={GITHUB}>GitHub</a>. Bug reports, ideas and pull requests are welcome: start with <a href={ISSUES}>FerroSchem's issues</a> and the contributing notes in its <a href={REPO}>repository</a>.</p>
   </section>
 
   <section class="panel" aria-labelledby="legal">
     <h2 id="legal">Licence and names</h2>
-    <p>The software is licensed under GPL-3.0-or-later. This website's code is also under GPL-3.0-or-later, and its words and drawings are under CC BY 4.0, so you can reuse them as long as you credit FerroEDA. The FerroEDA, FerroSchem and FerroWave names and logos are covered by the <a href="https://github.com/ferro-eda/.github/blob/main/TRADEMARK.md">brand and trademark policy</a>.</p>
-    <p class="muted">FerroSchem reads and writes xschem files and uses ngspice for simulation. FerroEDA is an independent project and is not affiliated with or endorsed by xschem, ngspice or their authors.</p>
+    <p>The software is licensed under GPL-3.0-or-later; FerroSchem's <a href={REPO + "/blob/main/NOTICE"}>NOTICE</a> holds its additional terms, and <a href={REPO + "/blob/main/ATTRIBUTION.md"}>ATTRIBUTION.md</a> lists third-party work. This website's code is also under GPL-3.0-or-later, and its words and drawings are under CC BY 4.0, so you can reuse them as long as you credit FerroEDA. The FerroEDA product names and logos are not covered by these licences; see the <a href={REPO + "/blob/main/TRADEMARK.md"}>brand and trademark policy</a>.</p>
+    <p class="muted">FerroSchem reads and writes xschem files and uses ngspice for simulation. FerroEDA is an independent project, not affiliated with the xschem project or the ngspice project.</p>
   </section>
 </div>
 </Base>

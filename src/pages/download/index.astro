@@ -1,57 +1,77 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import { url, DOCS, REPO, RELEASES, ISSUES, WEBAPP } from "../../lib/links";
 ---
-<Base title="Download FerroSchem and FerroWave" description="Download FerroSchem with FerroWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
+<Base title="Download FerroSchem and FerroWave" description="Download FerroSchem 0.1.0 with FerroWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">Download</p>
+    <p class="kicker">Download · version 0.1.0</p>
     <h1>Get FerroSchem.</h1>
-    <p class="lead">One download gives you FerroSchem with FerroWave built in. Every build is free and open source under GPL-3.0-or-later.</p>
-    <p class="muted">The first public release is on 29 December 2026. Until then these buttons lead to the releases page.</p>
+    <p class="lead">One download gives you FerroSchem with FerroWave and the layout viewer built in, plus the <code>ferroschem-cli</code> command-line tool. Every build is free and open source under GPL-3.0-or-later.</p>
+    <p class="muted">Each button opens the latest release on GitHub. Pick the file for your system from its list.</p>
   </header>
 
   <div class="grid">
     <article class="card platform-card" data-platform="windows" aria-labelledby="dl-win">
       <span class="badge" data-badge hidden>Your system</span>
       <h3 id="dl-win">Windows</h3>
-      <p>64-bit Windows. Run the installer from the releases page.</p>
+      <p>For 64-bit Windows: the <code>.msi</code> installer or a portable <code>.zip</code> (<code>windows-x64</code>). For Windows on ARM: a portable <code>.zip</code> (<code>windows-arm64</code>).</p>
       <a class="btn btn-primary" href={RELEASES}>Download for Windows</a>
     </article>
     <article class="card platform-card" data-platform="mac" aria-labelledby="dl-mac">
       <span class="badge" data-badge hidden>Your system</span>
       <h3 id="dl-mac">macOS</h3>
-      <p>Download the macOS build from the releases page and move FerroSchem to Applications.</p>
+      <p>macOS 11 or newer. A <code>.dmg</code> or <code>.tar.gz</code> for Apple silicon (<code>macos-arm64</code>) or Intel (<code>macos-x64</code>). Open the <code>.dmg</code> and move FerroSchem to Applications.</p>
       <a class="btn btn-primary" href={RELEASES}>Download for macOS</a>
     </article>
     <article class="card platform-card" data-platform="linux" aria-labelledby="dl-linux">
       <span class="badge" data-badge hidden>Your system</span>
       <h3 id="dl-linux">Linux</h3>
-      <p>64-bit Linux. Download the build from the releases page.</p>
+      <p>For x64 (<code>linux-x64</code>) and arm64 (<code>linux-arm64</code>): a <code>.deb</code> package, an AppImage or a <code>.tar.gz</code>. The x64 build runs on Ubuntu 22.04 and newer and distributions with a similar glibc; the arm64 build runs on Ubuntu 22.04 and newer and on 64-bit Raspberry Pi OS 12 and newer.</p>
       <a class="btn btn-primary" href={RELEASES}>Download for Linux</a>
     </article>
     <article class="card platform-card" id="web" aria-labelledby="dl-web">
       <h3 id="dl-web">In your browser</h3>
-      <p>Nothing to install. It runs on your device, keeps working offline, and can be installed as an app from the browser menu. It works on phones and tablets too.</p>
-      <a class="btn" href={RELEASES}>Open in browser</a>
+      <p>Nothing to install. It runs on your device, simulates with ngspice in the browser, keeps working offline, and can be installed as an app from the browser menu. It works on phones and tablets too.</p>
+      <a class="btn" href={WEBAPP}>Open the web app</a>
     </article>
   </div>
 
+  <section class="panel" aria-labelledby="dl-unsigned">
+    <h2 id="dl-unsigned">Opening the app the first time.</h2>
+    <p>The 0.1.0 installers are not signed with a platform certificate yet, so your system asks before it opens them the first time.</p>
+    <ul class="steps">
+      <li><strong>macOS:</strong> Control-click FerroSchem in Finder, choose Open, then Open again. Or allow it in System Settings, Privacy &amp; Security.</li>
+      <li><strong>Windows:</strong> when the warning appears, choose More info, then Run anyway.</li>
+    </ul>
+    <p>Every release page lists <code>SHA256SUMS</code>, so you can check that your download is complete and unchanged. Step-by-step instructions for each system are in the <a href={DOCS + "install/"}>install guide</a>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="dl-updates">
+    <h2 id="dl-updates">Staying up to date.</h2>
+    <p>The desktop app checks once a day for a new release and tells you when one is out. It downloads only when you click, checks the release's signature, and then installs it. Turn the check off in Preferences, Updates.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="dl-tools">
+    <h2 id="dl-tools">Simulators and layout tools.</h2>
+    <p>The desktop app brings ngspice 47 with it and uses it when ngspice is not installed. For digital simulation install Icarus Verilog, Verilator or GHDL, and for layout checks Magic, KLayout and Netgen; FerroSchem finds them on your system, or you can point it at them in Preferences. Open-source PDKs such as SKY130, GF180MCU and IHP SG13G2 are found under <code>$PDK_ROOT</code>.</p>
+  </section>
+
   <section class="panel" aria-labelledby="dl-source">
     <h2 id="dl-source">Build from source.</h2>
-    <p>You need a recent Rust toolchain. Then:</p>
+    <p>You need Rust 1.88 or newer, and on Linux the GTK 3 and xkbcommon development packages. Then:</p>
     <pre><code>git clone https://github.com/ferro-eda/ferroschem
 cd ferroschem
 cargo run --release -p ferroschem-desktop</code></pre>
-    <p class="muted">For simulation, install ngspice and make sure it is on your PATH.</p>
+    <p class="muted">The <a href={REPO}>repository's README</a> explains the web build and the checks.</p>
   </section>
 
   <section class="panel" aria-labelledby="dl-next">
     <h2 id="dl-next">Next steps.</h2>
     <ol class="steps">
-      <li>Watch the first tutorial on <a href={url("learn/")}>Learn</a>.</li>
-      <li>Read the <a href={DOCS}>docs</a>.</li>
-      <li>Report problems or ideas on <a href="https://github.com/ferro-eda/ferroschem/issues">GitHub</a>.</li>
+      <li>Draw your first schematic with the <a href={DOCS}>docs</a>, or open one of the 17 built-in examples.</li>
+      <li>Find more guides on <a href={url("learn/")}>Learn</a>.</li>
+      <li>Report problems or ideas on <a href={ISSUES}>GitHub</a>.</li>
     </ol>
   </section>
 </div>

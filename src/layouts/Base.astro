@@ -3,7 +3,7 @@
 import "../styles/site.css";
 import liteScript from "../scripts/lite.js?raw";
 import Logo from "../components/Logo.astro";
-import { NAV, GITHUB, url } from "../lib/links";
+import { NAV, GITHUB, REPO, url } from "../lib/links";
 
 interface Props {
   title: string;
@@ -59,9 +59,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <ul>
       <li><a href={url("ferroschem/")}>FerroSchem</a></li>
       <li><a href={url("ferrowave/")}>FerroWave</a></li>
+      <li><a href={url("ferrolayout/")}>FerroLayout</a></li>
       <li><a href={url("download/")}>Download</a></li>
       <li><a href={url("learn/")}>Learn</a></li>
       <li><a href={url("about/")}>About</a></li>
+      <li><a href={url("privacy/")}>Privacy</a></li>
+      <li><a href={REPO}>Source code</a></li>
       <li><a href={GITHUB}>GitHub</a></li>
     </ul>
   </nav>

@@ -1,17 +1,18 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, GITHUB, RELEASES } from "../../lib/links";
+import { url, DOCS, REPO, WEBAPP } from "../../lib/links";
 import heroSchematic from "../../drawings/hero-schematic.svg?raw";
 ---
-<Base title="FerroSchem: schematic capture and netlisting in Rust" description="FerroSchem is a free, open-source schematic editor that opens xschem files, writes SPICE, Verilog and VHDL netlists, and runs on the desktop and in the browser." section="ferroschem">
+<Base title="FerroSchem: schematic capture and netlisting in Rust" description="FerroSchem is a free, open-source schematic editor that opens xschem files, simulates with ngspice, writes SPICE, Verilog and VHDL netlists, checks layouts, and runs on the desktop, in the browser and on phones." section="ferroschem">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">FerroSchem</p>
+    <p class="kicker">FerroSchem 0.1.0</p>
     <h1>Schematic capture that keeps up with you.</h1>
-    <p class="lead">Draw at transistor level or with blocks, check the sheet, simulate and netlist, all in one window. FerroSchem is written in pure Rust and runs the same on Windows, macOS, Linux and in your browser.</p>
+    <p class="lead">Draw at transistor level or with blocks, check the sheet, simulate, netlist and check the layout, all in one window. FerroSchem is written in pure Rust and runs the same on Windows, macOS, Linux and in your browser.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
-      <a class="btn" href={url("download/#web")}>Try it in your browser</a>
+      <a class="btn" href={WEBAPP}>Open the web app</a>
+      <a class="btn" href={REPO}>Source code</a>
     </div>
   </header>
 
@@ -27,9 +28,20 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
   </section>
   <ul class="feature-list">
     <li><strong>Native format.</strong> <code>.fsch</code> and <code>.fsym</code> are plain-text S-expressions that read well in a diff and a code review.</li>
-    <li><strong>xschem compatible.</strong> Open and save <code>.sch</code> and <code>.sym</code> files, including symbols from open-source PDK libraries.</li>
+    <li><strong>xschem compatible.</strong> Open and save <code>.sch</code> and <code>.sym</code> files without losing anything, including symbols from open-source PDK libraries.</li>
     <li><strong>Hierarchy.</strong> Subcircuits live on their own sheets, each saved to its own file.</li>
     <li><strong>Symbol editor.</strong> Draw symbols, reorder pins, or make a symbol from a schematic.</li>
+    <li><strong>Workspaces.</strong> Open a project folder with its file tree, search and settings, and tell FerroSchem where your tools and libraries live, per project.</li>
+  </ul>
+
+  <section class="section-title" aria-labelledby="parts">
+    <h2 id="parts">Ready to use out of the box.</h2>
+  </section>
+  <ul class="feature-list">
+    <li><strong>Symbols and models.</strong> 55 basic symbols, from passives, sources and transistors to logic gates, and 30 ready-made models of common diodes, transistors, op-amps, regulators and timers.</li>
+    <li><strong>Examples.</strong> 17 example designs, from basic to advanced, across analog, IC, digital and mixed-signal circuits.</li>
+    <li><strong>Open-source PDKs.</strong> An installed SKY130, GF180MCU or IHP SG13G2 PDK is found by itself. Without one, FerroSchem can install a SKY130 analog library pack when you ask for it.</li>
+    <li><strong>Your own models.</strong> Import a SPICE model file: FerroSchem checks it, makes a symbol for it and follows its <code>.include</code> lines through your workspace.</li>
   </ul>
 
   <section class="section-title" aria-labelledby="check">
@@ -38,24 +50,47 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
   <ul class="feature-list">
     <li><strong>Netlists.</strong> Flat and hierarchical SPICE, Verilog and VHDL, with buses expanded for you.</li>
     <li><strong>Electrical rule check.</strong> Analog-aware rules catch shorts, floating inputs and clashing outputs before you simulate.</li>
-    <li><strong>Simulation.</strong> Run ngspice from the sheet and see the results in <a href={url("ferrowave/")}>FerroWave</a>.</li>
+    <li><strong>Simulation.</strong> Run ngspice from the sheet and see the results in <a href={url("ferrowave/")}>FerroWave</a>. The desktop app brings ngspice 47 with it for when none is installed, and the web app runs ngspice in the browser. Sweep process corners and see every run on one plot.</li>
+    <li><strong>Verilog and VHDL.</strong> Use Verilog and VHDL modules as blocks on the schematic and simulate them with Icarus Verilog, Verilator or GHDL, on their own or inside an analog run.</li>
     <li><strong>Behavioural blocks.</strong> Use portable behavioural sources, Verilog-A models compiled with OpenVAF, and code models.</li>
+    <li><strong>Layout checks.</strong> Run DRC with Magic or KLayout, LVS with Magic and Netgen, and parasitic extraction to compare simulations before and after layout. Layouts open in a viewer built on <a href={url("ferrolayout/")}>FerroLayout</a>, with the errors marked.</li>
   </ul>
 
   <section class="section-title" aria-labelledby="automate">
     <h2 id="automate">Automate the boring parts.</h2>
   </section>
   <ul class="feature-list">
-    <li><strong>Everything is a command.</strong> Every action in the window is also a command you can call from the CLI or a script.</li>
+    <li><strong>Everything is a command.</strong> Every action in the window is also a command you can call from the command line, a script or the command palette.</li>
     <li><strong>Scripting.</strong> Drive FerroSchem from Python, Lua or Tcl.</li>
-    <li><strong>Bring your own AI agent.</strong> An MCP server lets the agent of your choice read and edit the design. Every AI edit shows as a diff for you to accept, and undoes in one step. No model or key is bundled.</li>
-    <li><strong>Desktop and web.</strong> The browser version installs as an offline app and keeps your work on your device.</li>
-    <li><strong>Phone and touch.</strong> In a phone browser, the tools sit under your thumb. Pinch to zoom, tap to place parts and draw wires, and read waveforms by touch. <a href={DOCS + "guides/phone/"}>See the gestures</a>.</li>
+    <li><strong>Bring your own AI agent.</strong> An MCP server lets the agent of your choice read and edit the design. Every AI edit shows as a diff for you to accept, and undoes in one step. No model or key is bundled, and the desktop app keeps keys in the system keychain.</li>
+    <li><strong>Models on your own computer.</strong> FerroSchem finds model runners and coding assistants installed on your computer and can use them instead of an online service.</li>
+    <li><strong>Model downloads you approve.</strong> An agent can ask to fetch a SPICE model from an address. Nothing downloads until you approve it, and the file is checked before it is imported.</li>
+    <li><strong>AI off means off.</strong> Turn off "Show AI features" and every AI control is gone and nothing AI-related starts.</li>
+  </ul>
+
+  <section class="section-title" aria-labelledby="safe">
+    <h2 id="safe">Your work stays safe.</h2>
+  </section>
+  <ul class="feature-list">
+    <li><strong>History you can scrub.</strong> A timeline of every change, with diffs and bookmarks. Step back to any point, and get back edits you undid.</li>
+    <li><strong>Recovery.</strong> The desktop app keeps a recovery copy of unsaved tabs, and can keep your undo history after you close a file.</li>
+    <li><strong>Built not to crash.</strong> Memory-safe Rust with no unsafe code, written to treat every file as untrusted.</li>
+    <li><strong>Updates in the app.</strong> The desktop app checks once a day for a new release, signed by FerroEDA, and installs it when you click. You can turn the check off.</li>
+    <li><strong>No tracking.</strong> No accounts, no analytics, no crash reports. Read the <a href={url("privacy/")}>privacy notes</a>.</li>
+  </ul>
+
+  <section class="section-title" aria-labelledby="everywhere">
+    <h2 id="everywhere">On every screen.</h2>
+  </section>
+  <ul class="feature-list">
+    <li><strong>Desktop.</strong> Windows, macOS and Linux, with panels you can dock, float or move to their own windows.</li>
+    <li><strong>Web.</strong> The <a href={WEBAPP}>web app</a> installs as an offline app and keeps your work on your device.</li>
+    <li><strong>Phone and touch.</strong> In a phone browser, the tools sit under your thumb. Pinch to zoom, tap to place parts and draw wires, and read waveforms by touch, upright or sideways. <a href={DOCS + "guides/phone/"}>See the gestures</a>.</li>
   </ul>
 
   <section class="panel" aria-labelledby="learn-more">
-    <h2 id="learn-more">Learn as you go.</h2>
-    <p>FerroSchem is built in the open as a handbook too: every feature comes with notes on the circuit idea and the Rust behind it. Start with the <a href={url("learn/")}>video tutorials</a> or read the <a href={DOCS}>docs</a>.</p>
+    <h2 id="learn-more">Get started.</h2>
+    <p>Install FerroSchem from the <a href={url("download/")}>download page</a>, then follow the <a href={DOCS}>docs</a> from a first schematic to simulation, netlisting and layout checks. More on the <a href={url("learn/")}>Learn</a> page.</p>
   </section>
 </div>
 </Base>

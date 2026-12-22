@@ -33,19 +33,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 </head>
 <body class={bodyClass}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav" data-nav>
   <a class="brand" href={url("")} aria-label="FerroEDA home"><Logo />FerroEDA</a>
-  <nav aria-label="Main">
-    <ul class="nav-links">
-      {NAV.map((item) => (
-        <li><a href={item.href} aria-current={item.section && item.section === section ? "page" : undefined}>{item.label}</a></li>
-      ))}
-    </ul>
-  </nav>
-  <div class="nav-actions">
+  <div class="nav-menu" id="nav-menu">
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={item.section && item.section === section ? "page" : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
     <button class="btn btn-small" type="button" data-lite-toggle aria-pressed="false" hidden>Lite page: <span data-lite-word>Off</span></button>
-    <a class="btn btn-primary" href={url("download/")} aria-current={section === "download" ? "page" : undefined}>Download</a>
   </div>
+  <a class="btn btn-primary nav-download" href={url("download/")} aria-current={section === "download" ? "page" : undefined}>Download</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle hidden>
+    <span class="sr-only">Menu</span>
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
 </header>
 <main id="main" tabindex="-1">
   <slot />

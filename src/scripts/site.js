@@ -28,3 +28,31 @@
   lite.onChange(render);
   render(lite.isOn());
 })();
+
+// Phone menu: below the breakpoint the links fold behind a button. Without this script the
+// links stay in view, so the page works either way.
+(function () {
+  "use strict";
+  var nav = document.querySelector("[data-nav]");
+  var toggle = document.querySelector("[data-nav-toggle]");
+  if (!nav || !toggle) return;
+  nav.classList.add("has-menu");
+  toggle.hidden = false;
+
+  function set(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  toggle.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { set(false); toggle.focus(); }
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".nav-links a")) set(false);
+  });
+  if (window.matchMedia) {
+    var wide = window.matchMedia("(min-width: 761px)");
+    var close = function () { if (wide.matches) set(false); };
+    if (wide.addEventListener) wide.addEventListener("change", close);
+  }
+})();

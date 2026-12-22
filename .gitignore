@@ -6,3 +6,6 @@ dist/
 # Copied from the video playlist at build time (scripts/fetch-videos.mjs).
 src/data/videos.json
 public/videos/
+
+# Screenshots waiting to be processed for the site
+temp/

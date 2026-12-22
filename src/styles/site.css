@@ -76,7 +76,13 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .nav-links { display: flex; gap: 6px 22px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: 15px; }
 .nav-links a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav-links a[aria-current="page"] { border-bottom-color: var(--accent); }
-.nav-actions { display: flex; gap: 10px; align-items: center; }
+.brand { margin-right: auto; }
+.nav-menu { display: flex; align-items: center; gap: 16px 28px; flex: 1 1 auto; justify-content: space-between; }
+.nav-toggle {
+  display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-soft); color: var(--text); cursor: pointer;
+}
+.nav-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--amber); }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -117,38 +123,50 @@ main { display: block; }
 .section-title { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
 .dots { background-image: radial-gradient(#32302f 1.2px, transparent 1.2px); background-size: 20px 20px; }
 
-/* ---------- home: live circuit canvas ---------- */
-.stage { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.stage svg { display: block; width: 100%; height: 100%; }
-.camera { transform-origin: 0 0; transition: transform 0.35s ease-out; will-change: transform; }
-/* Circuits and their plots light up together. Behind the hero the app window has the stage. */
-.circuit { opacity: 0.12; transition: opacity 0.6s; }
-.circuit.on { opacity: 1; }
-.stage.quiet .circuit { opacity: 0; }
+/* ---------- home ---------- */
+/* A still dot grid behind the whole page, like FerroSchem's canvas. */
+body.home { background: var(--bg) radial-gradient(#32302f 1.2px, transparent 1.2px) 0 0 / 20px 20px; }
 
-.home-section {
-  min-height: 100vh; min-height: 100svh;
-  padding: calc(var(--nav-h) + 32px) var(--gutter) 48px;
-  display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap;
-}
-/* Solid, so no wire or label shows through the words. */
-.home-section > .panel { flex: 0 1 480px; background: var(--bg); }
+.home-section { padding: clamp(36px, 7vw, 112px) var(--gutter); }
+/* Solid, so the dot grid never shows through the words. */
+.home-section > .panel { background: var(--bg); }
 .home-section h1 { font-size: clamp(38px, 4.6vw, 60px); }
 
-/* The hero: two equal columns, both as tall as the taller one. */
-.home-section.hero { display: grid; grid-template-columns: repeat(2, minmax(0, 640px)); justify-content: space-between; align-content: center; align-items: stretch; gap: clamp(24px, 3.5vw, 48px); }
+/* Words beside an app window. The window gets the wider column so its labels stay legible;
+   .flip puts it on the left so the page alternates as it scrolls. */
+.home-section.hero, .home-section.feature {
+  display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 960px);
+  justify-content: space-between; align-items: center; gap: clamp(28px, 4vw, 64px);
+  max-width: 1560px; margin: 0 auto;
+}
+.home-section.feature.flip { grid-template-columns: minmax(0, 960px) minmax(0, 460px); }
+.home-section.feature.flip > .panel { order: 2; }
+/* The first section fills the first screen below the navigation. */
+.home-section.hero { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding-top: 32px; padding-bottom: 32px; align-content: center; }
 .hero > .panel { justify-content: center; }
-/* The first section starts below the navigation, so it leaves that height out. */
-.home-section.hero { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding-top: 32px; padding-bottom: 32px; }
+/* Sections with no window: one centred panel. */
+.home-section.solo { display: flex; justify-content: center; }
+.home-section.solo > .panel { max-width: 760px; }
 .platforms { font: 13px var(--font-mono); color: var(--muted); }
 
-/* app window in the hero: a real FerroSchem screenshot */
-.app-window {
-  margin: 0; align-self: center; min-width: 0;
-  background: var(--bg-soft); border: 1px solid var(--line-strong); border-radius: var(--radius);
-  overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+/* App window: a real FerroSchem capture with its own title bar and rounded corners,
+   so no frame is drawn around it. A soft glow in the accent colour sits behind it and a layered
+   shadow lifts it off the dot grid. */
+.app-window { margin: 0; align-self: center; min-width: 0; position: relative; isolation: isolate; }
+.app-window::before {
+  content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1; border-radius: 40%;
+  background: radial-gradient(closest-side, rgba(254, 128, 25, 0.22), rgba(250, 189, 47, 0.08) 60%, transparent);
+  filter: blur(40px);
 }
-.app-window img { display: block; width: 100%; height: auto; }
+.app-window img {
+  display: block; width: 100%; height: auto; border-radius: clamp(6px, 0.9vw, 12px);
+  box-shadow:
+    0 0 0 1px rgba(235, 219, 178, 0.10),
+    0 2px 4px rgba(0, 0, 0, 0.30),
+    0 12px 28px rgba(0, 0, 0, 0.40),
+    0 40px 90px rgba(0, 0, 0, 0.55);
+}
+html.lite .app-window::before { display: none; }
 
 /* ---------- animation (off in lite and with reduced motion) ---------- */
 @keyframes flow { to { stroke-dashoffset: -32; } }
@@ -159,10 +177,8 @@ main { display: block; }
 .sweep { transform-box: fill-box; transform-origin: 100% 50%; transform: scaleX(0); animation: sweep 6s linear infinite; }
 html.lite .anim { animation: none; }
 html.lite .flow { stroke-dasharray: none; opacity: 0.5; }
-html.lite .camera, html.lite .circuit { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .anim { animation: none; }
-  .camera, .circuit { transition: none; }
 }
 
 /* ---------- lite status chip ---------- */
@@ -196,12 +212,26 @@ pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-ra
 .footer-licence a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 @media (max-width: 960px) {
-  .home-section.hero { grid-template-columns: minmax(0, 640px); justify-content: center; }
-}
-/* Circuit above, words below: keep the breakpoint in step with scripts/home.js. */
-@media (max-width: 860px) {
-  .home-section:not(.hero) { align-items: flex-end; justify-content: center; padding-bottom: 24px; }
+  .home-section.hero, .home-section.feature, .home-section.feature.flip { grid-template-columns: minmax(0, 760px); justify-content: center; }
+  .home-section.feature.flip > .panel { order: 0; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
+  :root { --nav-h: 60px; }
+  /* Phone header: logo, Download and the menu button on one row; the menu opens beneath. */
+  .nav { gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .brand { font-size: 18px; }
+  .nav-download { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+  .nav.has-menu .nav-toggle:not([hidden]) { display: inline-flex; }
+  .nav.has-menu .nav-menu { display: none; }
+  .nav.has-menu.open .nav-menu {
+    display: flex; order: 10; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 12px;
+    padding: 8px 0 14px; border-top: 1px solid var(--line); margin-top: 6px;
+  }
+  .nav.has-menu .nav-links { flex-direction: column; gap: 0; font-size: 17px; }
+  .nav.has-menu .nav-links a { display: block; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .nav.has-menu .nav-links a[aria-current="page"] { color: var(--amber); border-bottom-color: var(--line); }
+  .nav.has-menu .nav-menu [data-lite-toggle] { align-self: flex-start; }
+  /* Without the script, the links simply wrap under the logo. */
+  .nav:not(.has-menu) .nav-menu { flex: 1 0 100%; order: 10; flex-wrap: wrap; }
 }

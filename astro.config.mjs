@@ -8,4 +8,6 @@ export default defineConfig({
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },
   compressHTML: true,
+  // Dev and preview servers only: lets tailnet devices open the site by its Tailscale hostname.
+  server: { allowedHosts: [".ts.net"] },
 });

@@ -9,7 +9,7 @@ type Shot = { name: string; widths: number[]; w: number; h: number; alt: string 
 const shots: Record<string, Shot> = {
   hero: { name: "hero", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem window with a transistor-level amplifier on the sheet and its simulated step response below" },
   schem: { name: "schem", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem window with a transistor-level reference circuit on the sheet, its layers and instance list beside it, and its outputs swept over temperature below" },
-  wave: { name: "wave", widths: [640, 1280, 2048], w: 2048, h: 1399, alt: "FerroSchem window with a switching converter testbench and its SPICE directives on the sheet, and a floating FerroWave window plotting the switch node and output with a cursor readout" },
+  wave: { name: "wave", widths: [640, 1280, 2048], w: 2048, h: 1399, alt: "FerroSchem window with a switching converter testbench and its SPICE directives on the sheet, and a floating FerroSignal window plotting the switch node and output with a cursor readout" },
   digital: { name: "digital", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem window with a digital block on the sheet, its Verilog source open in the Digital panel, and the clock and divided output plotted below" },
   pdk: { name: "pdk", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem Libraries page listing the installed SKY130, GF180MCU and IHP SG13G2 PDKs, the built-in symbol libraries and the optional SKY130 analog pack" },
   layout: { name: "layout", widths: [640, 1280, 2048], w: 2048, h: 1392, alt: "FerroSchem window with a standard cell layout in the FerroLayout viewer, its cell and layer lists, ruler measurements, a cross-section through the cell, and a Layout Checks panel showing a clean DRC run" },
@@ -19,7 +19,7 @@ const src = (s: Shot, w: number) => url(`img/home/${s.name}-${w}.webp`);
 const srcset = (s: Shot) => s.widths.map((w) => `${src(s, w)} ${w}w`).join(", ");
 const SIZES = "(min-width: 961px) 58vw, 100vw";
 ---
-<Base title="FerroEDA: open-source EDA, forged in Rust" description="FerroSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
+<Base title="FerroMicro: open-source EDA, forged in Rust" description="FerroSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
 <section class="home-section hero" aria-labelledby="hero-title">
   <div class="panel">
     <p class="kicker">FerroSchem 0.1.0 · free and open source</p>
@@ -52,11 +52,11 @@ const SIZES = "(min-width: 961px) 58vw, 100vw";
 
 <section class="home-section feature flip" aria-labelledby="s-wave">
   <div class="panel">
-    <p class="kicker">FerroWave · waveform viewer</p>
+    <p class="kicker">FerroSignal · waveform viewer</p>
     <h2 id="s-wave">Results open right beside the schematic.</h2>
     <p>Run ngspice from the schematic, on your desktop or in the browser, and the results open beside it. Plot DC, transient and AC runs, measure them with cursors, and open VCD and FST files from digital simulators too.</p>
     <div class="btn-row">
-      <a class="btn" href={url("ferrowave/")}>Explore FerroWave</a>
+      <a class="btn" href={url("ferrosignal/")}>Explore FerroSignal</a>
     </div>
   </div>
   <figure class="app-window">

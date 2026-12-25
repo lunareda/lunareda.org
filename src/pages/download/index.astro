@@ -2,12 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import { url, DOCS, REPO, RELEASES, ISSUES, WEBAPP } from "../../lib/links";
 ---
-<Base title="Download FerroSchem and FerroWave" description="Download FerroSchem 0.1.0 with FerroWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
+<Base title="Download FerroSchem and FerroSignal" description="Download FerroSchem 0.1.0 with FerroSignal for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
 <div class="page">
   <header class="page-head">
     <p class="kicker">Download · version 0.1.0</p>
     <h1>Get FerroSchem.</h1>
-    <p class="lead">One download gives you FerroSchem with FerroWave and the layout viewer built in, plus the <code>ferroschem-cli</code> command-line tool. Every build is free and open source under GPL-3.0-or-later.</p>
+    <p class="lead">One download gives you FerroSchem with FerroSignal and the layout viewer built in, plus the <code>ferroschem-cli</code> command-line tool. Every build is free and open source under GPL-3.0-or-later.</p>
     <p class="muted">Each button opens the latest release on GitHub. Pick the file for your system from its list.</p>
   </header>
 
@@ -60,7 +60,7 @@ import { url, DOCS, REPO, RELEASES, ISSUES, WEBAPP } from "../../lib/links";
   <section class="panel" aria-labelledby="dl-source">
     <h2 id="dl-source">Build from source.</h2>
     <p>You need Rust 1.88 or newer, and on Linux the GTK 3 and xkbcommon development packages. Then:</p>
-    <pre><code>git clone https://github.com/ferro-eda/ferroschem
+    <pre><code>git clone https://github.com/ferromicro/ferroschem
 cd ferroschem
 cargo run --release -p ferroschem-desktop</code></pre>
     <p class="muted">The <a href={REPO}>repository's README</a> explains the web build and the checks.</p>

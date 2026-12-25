@@ -12,7 +12,7 @@ Rules for anyone, person or agent, who changes this site.
 ## Content
 - Never name a commercial or closed-source product. Describe the feature instead. Open-source
   tools FerroSchem works with (xschem, ngspice, OpenVAF, Magic, KLayout) are fine.
-- Claim only what the released FerroSchem and FerroWave actually do.
+- Claim only what the released FerroSchem and FerroSignal actually do.
 - Circuits on the site must be electrically correct: real topologies, correct pin order and
   feedback polarity. Do not label circuits by name on the page.
 

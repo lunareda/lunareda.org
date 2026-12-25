@@ -11,7 +11,7 @@
 // whether a connection is metered, so Data Saver is the closest sign.
 (function () {
   "use strict";
-  var KEY = "ferroeda-lite";
+  var KEY = "ferromicro-lite";
   var root = document.documentElement;
   var listeners = [];
 

@@ -1,22 +1,22 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, FERROWAVE_REPO } from "../../lib/links";
+import { url, FERROSIGNAL_REPO } from "../../lib/links";
 import heroWaveform from "../../drawings/hero-waveform.svg?raw";
 ---
-<Base title="FerroWave: open-source waveform viewer" description="FerroWave plots simulation results from ngspice and digital simulators: transient, DC sweeps and Bode plots, SPICE raw, VCD and FST files, with cursors and overlays across corners." section="ferrowave">
+<Base title="FerroSignal: open-source waveform viewer" description="FerroSignal plots simulation results from ngspice and digital simulators: transient, DC sweeps and Bode plots, SPICE raw, VCD and FST files, with cursors and overlays across corners." section="ferrosignal">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">FerroWave</p>
+    <p class="kicker">FerroSignal</p>
     <h1>See every node switch.</h1>
-    <p class="lead">FerroWave plots what your simulator gives back, fast enough to stay out of your way. Probe a net on the schematic and its waveform is there.</p>
-    <p class="muted">FerroWave is built into FerroSchem. It is also a standalone app and a set of Rust libraries in its own repository.</p>
+    <p class="lead">FerroSignal plots what your simulator gives back, fast enough to stay out of your way. Probe a net on the schematic and its waveform is there.</p>
+    <p class="muted">FerroSignal is built into FerroSchem. It is also a standalone app and a set of Rust libraries in its own repository.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem with FerroWave</a>
-      <a class="btn" href={FERROWAVE_REPO}>FerroWave on GitHub</a>
+      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem with FerroSignal</a>
+      <a class="btn" href={FERROSIGNAL_REPO}>FerroSignal on GitHub</a>
     </div>
   </header>
 
-  <div class="figure dots" role="img" aria-label="An input step and the amplifier output following it, plotted in FerroWave">
+  <div class="figure dots" role="img" aria-label="An input step and the amplifier output following it, plotted in FerroSignal">
     <svg viewBox="0 0 560 120">
 <Fragment set:html={heroWaveform} />
     </svg>
@@ -34,7 +34,7 @@ import heroWaveform from "../../drawings/hero-waveform.svg?raw";
 
   <section class="panel" aria-labelledby="wave-standalone">
     <h2 id="wave-standalone">On its own.</h2>
-    <p>The standalone FerroWave app opens result files from the command line, the File menu or by drag and drop, and renders plots to SVG or PNG without a window. Build it from source from the <a href={FERROWAVE_REPO}>FerroWave repository</a>; its libraries are there too, for your own Rust programs.</p>
+    <p>The standalone FerroSignal app opens result files from the command line, the File menu or by drag and drop, and renders plots to SVG or PNG without a window. Build it from source from the <a href={FERROSIGNAL_REPO}>FerroSignal repository</a>; its libraries are there too, for your own Rust programs.</p>
   </section>
 
   <section class="panel" aria-labelledby="wave-learn">

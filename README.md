@@ -1,6 +1,6 @@
-# ferroeda.org
+# ferromicro.org
 
-The website for FerroEDA: the home of FerroSchem, FerroWave and FerroLayout. Built with
+The website for FerroMicro: the home of FerroSchem, FerroSignal and FerroLayout. Built with
 [Astro](https://astro.build) as a fully static site.
 
 ## Work on it
@@ -22,7 +22,7 @@ npm run waves     # redraw the waveforms from ngspice (only after changing sim/;
   page) and a 1280 px copy. They come from the FerroSchem examples repository: each is that
   example's showcase testbench after Run, descended into the circuit, in a 1280 x 960 window,
   converted with `cwebp -q 80 -m 6` (and `-resize 640 0` for the small copy).
-- `src/drawings/`: the amplifier drawn as SVG (`hero-*.svg`) for the FerroSchem and FerroWave
+- `src/drawings/`: the amplifier drawn as SVG (`hero-*.svg`) for the FerroSchem and FerroSignal
   pages, drawn to be electrically correct.
 - `sim/`: the ngspice netlist of that amplifier. `scripts/plot-waves.mjs` runs it and writes
   `hero-waveform.svg`; do not edit that file by hand. When the circuit changes, change its
@@ -45,7 +45,7 @@ and memory signals exist only in some browsers; core count and reduced motion wo
 ## Publishing
 
 Every push to `main` builds the site (`npm run check`) and publishes it to GitHub Pages at
-ferroeda.org (`.github/workflows/deploy.yml`; the domain is in `public/CNAME` and the
+ferromicro.org (`.github/workflows/deploy.yml`; the domain is in `public/CNAME` and the
 repository's Pages settings). The Download buttons open the latest FerroSchem release page
 (`src/lib/links.ts`). Video tutorials go on the Learn page when they are published.
 
@@ -55,7 +55,7 @@ repository's Pages settings). The Download buttons open the latest FerroSchem re
   in [`LICENSE`](LICENSE).
 - **Content** (the words on the pages and the drawings in `src/drawings/`): Creative Commons
   Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
-  "FerroEDA" and link to ferroeda.org when you reuse it.
+  "FerroMicro" and link to ferromicro.org when you reuse it.
 - **Fonts** in `src/assets/fonts/` keep their own SIL Open Font License, in `public/licenses/`.
-- The FerroEDA, FerroSchem, FerroWave and FerroLayout names and the logos are covered by neither licence; they
-  follow the FerroEDA brand and trademark policy.
+- The FerroMicro, FerroSchem, FerroSignal and FerroLayout names and the logos are covered by neither licence; they
+  follow the FerroMicro brand and trademark policy.

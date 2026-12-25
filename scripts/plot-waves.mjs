@@ -1,7 +1,7 @@
 // Draws the waveforms on the site from real ngspice runs.
 //
 // Each plot has a netlist in sim/ that matches the circuit drawn next to it (the amplifier on the
-// FerroSchem and FerroWave pages). This script runs ngspice on it and writes the result as SVG
+// FerroSchem and FerroSignal pages). This script runs ngspice on it and writes the result as SVG
 // into src/drawings/. The SVG files are
 // committed, so building the site does not need ngspice. Run `npm run waves` after changing a
 // netlist or a plot below.
@@ -19,7 +19,7 @@ const GRID = "#32302f";
 
 /** Runs sim/<name>.cir and returns the columns it wrote: the sweep first, then each signal. */
 function simulate(name) {
-  const dir = mkdtempSync(join(tmpdir(), "ferroeda-waves-"));
+  const dir = mkdtempSync(join(tmpdir(), "ferromicro-waves-"));
   try {
     execFileSync("ngspice", ["-b", join(ROOT, "sim", `${name}.cir`)], { cwd: dir, stdio: "pipe" });
     const rows = readFileSync(join(dir, `${name}.txt`), "utf8")

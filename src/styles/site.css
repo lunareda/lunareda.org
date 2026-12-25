@@ -1,27 +1,26 @@
-/* FerroMicro website: Oxide theme.
-   Colours come from FerroSchem's own dark theme and canvas palette, so screenshots of the app
-   sit on the site without a clash. The lite page (html.lite) drops web fonts, animation and
+/* FerroMicro website: neutral greys with FerroSchem's orange, in a dark and a light mode. The lite page (html.lite) drops web fonts, animation and
    the moving canvas; see assets/js/lite.js. */
 
 @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
-  --bg: #1d2021;
-  --bg-soft: #282828;
-  --bg-raised: #32302f;
-  --line: #3c3836;
-  --line-strong: #504945;
-  --text: #ebdbb2;
-  --text-soft: #d5c4a1;
-  --muted: #a89984;
+  --bg: #1b1d1f;
+  --bg-rgb: 27, 29, 31;
+  --bg-soft: #25272a;
+  --line: #36393c;
+  --line-strong: #4a4e52;
+  --dot: #2d3033;
+  --text: #eceae4;
+  --text-soft: #cfcdc6;
+  --muted: #a2a19b;
   --accent: #fe8019;
   --amber: #fabd2f;
-  --wire: #83a598;
-  --symbol: #b8bb26;
+  --on-accent: #1b1d1f;
   --pin: #fb4934;
-  --net: #d3869b;
-  --note: #8ec07c;
+  --glow: rgba(254, 128, 25, 0.13);
+  --shadow: 0, 0, 0;
+  --shadow-strength: 1;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-body);
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -29,6 +28,26 @@
   --gutter: clamp(20px, 5vw, 72px);
   --nav-h: 68px;
   color-scheme: dark;
+}
+
+/* Light mode: near-white with a trace of warmth. theme.js sets the class. */
+html.light {
+  --bg: #f8f8f6;
+  --bg-rgb: 248, 248, 246;
+  --bg-soft: #ffffff;
+  --line: #deddd8;
+  --line-strong: #bebcb5;
+  --dot: #e4e3de;
+  --text: #24262a;
+  --text-soft: #44474c;
+  --muted: #65676b;
+  --accent: #fe8019;
+  --amber: #9a4f00;
+  --pin: #cc2418;
+  --glow: rgba(254, 128, 25, 0.10);
+  --shadow: 40, 42, 46;
+  --shadow-strength: 0.45;
+  color-scheme: light;
 }
 
 /* The lite page never downloads a web font: the system fonts take over. */
@@ -58,7 +77,7 @@ p { margin: 0; text-wrap: pretty; }
 code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.skip { position: absolute; left: -9999px; top: 12px; z-index: 50; background: var(--amber); color: var(--bg); padding: 10px 14px; border-radius: 8px; font-weight: 600; }
+.skip { position: absolute; left: -9999px; top: 12px; z-index: 50; background: #fabd2f; color: var(--on-accent); padding: 10px 14px; border-radius: 8px; font-weight: 600; }
 .skip:focus { left: 12px; }
 
 /* ---------- navigation ---------- */
@@ -67,10 +86,10 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
   min-height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 10px var(--gutter);
-  background: rgba(29, 32, 33, 0.94);
+  background: rgba(var(--bg-rgb), 0.94);
   border-bottom: 1px solid var(--line);
 }
-@supports (backdrop-filter: blur(8px)) { html:not(.lite) .nav { background: rgba(29, 32, 33, 0.8); backdrop-filter: blur(8px); } }
+@supports (backdrop-filter: blur(8px)) { html:not(.lite) .nav { background: rgba(var(--bg-rgb), 0.8); backdrop-filter: blur(8px); } }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 20px var(--font-display); text-decoration: none; }
 .brand svg { flex: none; }
 .nav-links { display: flex; gap: 6px 22px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: 15px; }
@@ -84,6 +103,15 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 }
 .nav-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--amber); }
 
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg-soft); color: var(--text); cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { border-color: var(--muted); }
+/* The picture shows the mode a press leads to. */
+html.light .theme-toggle .sun, html:not(.light) .theme-toggle .moon { display: none; }
+
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -93,8 +121,8 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
   font: 500 15px var(--font-body); text-decoration: none; cursor: pointer;
 }
 .btn:hover { border-color: var(--muted); color: var(--text); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
-.btn-primary:hover { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn-primary:hover { background: #fabd2f; border-color: #fabd2f; color: var(--on-accent); }
 .btn-small { min-height: 38px; padding: 7px 13px; font-size: 14px; background: var(--bg-soft); }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -104,7 +132,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
 
 /* ---------- panels ---------- */
 .panel {
-  background: rgba(29, 32, 33, 0.9);
+  background: rgba(var(--bg-rgb), 0.9);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(22px, 3vw, 34px);
@@ -121,11 +149,11 @@ main { display: block; }
 .page { padding: clamp(48px, 8vw, 96px) var(--gutter); display: flex; flex-direction: column; gap: clamp(40px, 6vw, 72px); max-width: 1240px; margin: 0 auto; }
 .page-head { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
 .section-title { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
-.dots { background-image: radial-gradient(#32302f 1.2px, transparent 1.2px); background-size: 20px 20px; }
+.dots { background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 20px 20px; }
 
 /* ---------- home ---------- */
 /* A still dot grid behind the whole page, like FerroSchem's canvas. */
-body.home { background: var(--bg) radial-gradient(#32302f 1.2px, transparent 1.2px) 0 0 / 20px 20px; }
+body.home { background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.2px) 0 0 / 20px 20px; }
 
 .home-section { padding: clamp(36px, 7vw, 112px) var(--gutter); }
 /* Solid, so the dot grid never shows through the words. */
@@ -155,18 +183,23 @@ body.home { background: var(--bg) radial-gradient(#32302f 1.2px, transparent 1.2
 .app-window { margin: 0; align-self: center; min-width: 0; position: relative; isolation: isolate; }
 .app-window::before {
   content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1; border-radius: 40%;
-  background: radial-gradient(closest-side, rgba(254, 128, 25, 0.22), rgba(250, 189, 47, 0.08) 60%, transparent);
+  background: radial-gradient(closest-side, var(--glow), transparent);
   filter: blur(40px);
 }
 .app-window img {
   display: block; width: 100%; height: auto; border-radius: clamp(6px, 0.9vw, 12px);
   box-shadow:
-    0 0 0 1px rgba(235, 219, 178, 0.10),
-    0 2px 4px rgba(0, 0, 0, 0.30),
-    0 12px 28px rgba(0, 0, 0, 0.40),
-    0 40px 90px rgba(0, 0, 0, 0.55);
+    0 0 0 1px rgba(236, 234, 228, 0.10),
+    0 2px 4px rgba(var(--shadow), calc(0.30 * var(--shadow-strength))),
+    0 12px 28px rgba(var(--shadow), calc(0.40 * var(--shadow-strength))),
+    0 40px 90px rgba(var(--shadow), calc(0.55 * var(--shadow-strength)));
 }
 html.lite .app-window::before { display: none; }
+.app-window a { display: block; color: var(--text-soft); text-decoration: none; }
+.shot-link { display: block; margin-top: 12px; font-size: 14px; text-align: right; }
+.app-window a:hover .shot-link, .app-window a:focus-visible .shot-link { color: var(--text); text-decoration: underline; }
+/* Two windows for one section, one under the other. */
+.shot-pair { display: grid; gap: clamp(28px, 4vw, 56px); min-width: 0; }
 
 /* ---------- animation (off in lite and with reduced motion) ---------- */
 @keyframes flow { to { stroke-dashoffset: -32; } }
@@ -191,7 +224,7 @@ html.lite .flow { stroke-dasharray: none; opacity: 0.5; }
 
 /* ---------- download ---------- */
 .platform-card.recommended { border-color: var(--accent); }
-.platform-card .badge { align-self: flex-start; font: 400 12px var(--font-mono); color: var(--bg); background: var(--accent); border-radius: 999px; padding: 3px 10px; }
+.platform-card .badge { align-self: flex-start; font: 400 12px var(--font-mono); color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 3px 10px; }
 .steps { margin: 0; padding-left: 22px; color: var(--text-soft); display: flex; flex-direction: column; gap: 6px; }
 pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font: 14px/1.5 var(--font-mono); color: var(--text-soft); }
 
@@ -201,7 +234,8 @@ pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-ra
 .feature-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 9px; height: 9px; border-radius: 50%; background: var(--pin); }
 .feature-list strong { color: var(--text); font-weight: 600; }
 
-.figure { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+/* Drawings keep the app's dark canvas in both modes. */
+.figure { --dot: #2d3033; background-color: #1b1d1f; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .figure svg { display: block; width: 100%; height: auto; }
 
 /* ---------- footer ---------- */
@@ -219,9 +253,10 @@ pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-ra
   body { font-size: 16px; }
   :root { --nav-h: 60px; }
   /* Phone header: logo, Download and the menu button on one row; the menu opens beneath. */
-  .nav { gap: 10px; padding-top: 8px; padding-bottom: 8px; }
-  .brand { font-size: 18px; }
-  .nav-download { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+  .nav { gap: 8px; padding: 8px 16px; }
+  .brand { font-size: 17px; gap: 7px; }
+  .nav-download { min-height: 40px; padding: 8px 11px; font-size: 14px; }
+  .theme-toggle, .nav-toggle { width: 40px; height: 40px; }
   .nav.has-menu .nav-toggle:not([hidden]) { display: inline-flex; }
   .nav.has-menu .nav-menu { display: none; }
   .nav.has-menu.open .nav-menu {
@@ -235,3 +270,5 @@ pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-ra
   /* Without the script, the links simply wrap under the logo. */
   .nav:not(.has-menu) .nav-menu { flex: 1 0 100%; order: 10; flex-wrap: wrap; }
 }
+/* The narrowest phones: the page itself starts with a Download button. */
+@media (max-width: 350px) { .nav-download { display: none; } }

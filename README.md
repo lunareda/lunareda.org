@@ -17,18 +17,18 @@ npm run waves     # redraw the waveforms from ngspice (only after changing sim/;
 ## How it is put together
 
 - `src/pages/`: one file per page. `src/layouts/Base.astro` holds the head, navigation and footer.
-- `public/img/home/`: real FerroSchem desktop screenshots on the home page: the hero window and one
-  per circuit on the moving background, each in a 640 px copy (loaded first, and kept on the lite
-  page) and a 1280 px copy. They come from the FerroSchem examples repository: each is that
-  example's showcase testbench after Run, descended into the circuit, in a 1280 x 960 window,
-  converted with `cwebp -q 80 -m 6` (and `-resize 640 0` for the small copy).
+- `public/img/home/`: real FerroSchem desktop screenshots on the home page, each at 640, 1280 and
+  2048 px. They are taken from a 1280 x 832 window on a 2x display with the interface zoomed out
+  two steps, and converted with `cwebp -q 80 -m 6 -resize <width> 0`. The designs come from the
+  FerroSchem examples repository; `src/pages/index.astro` says which one each picture links to.
 - `src/drawings/`: the amplifier drawn as SVG (`hero-*.svg`) for the FerroSchem and FerroSignal
   pages, drawn to be electrically correct.
 - `sim/`: the ngspice netlist of that amplifier. `scripts/plot-waves.mjs` runs it and writes
   `hero-waveform.svg`; do not edit that file by hand. When the circuit changes, change its
   netlist too.
-- `src/styles/site.css`: the Oxide theme. Colours come from FerroSchem's own dark theme and canvas
-  palette.
+- `src/styles/site.css`: the colours, as variables, for the dark and the light mode. `src/scripts/theme.js`
+  follows the device's setting until the visitor uses the button in the header.
+- `src/middleware.ts`: makes links to other sites open in a new tab.
 - `src/scripts/`: small scripts, no frameworks. `lite.js` runs before the first paint and picks
   the full or the lite page; `home.js` moves the camera over the circuits as you scroll and swaps in the sharp screenshots.
 - `src/assets/fonts/`: Inter for text and headings, JetBrains Mono for code and labels, hosted with

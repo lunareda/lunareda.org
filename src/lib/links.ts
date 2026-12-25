@@ -9,6 +9,7 @@ export function url(path: string): string {
 export const DOCS = "https://docs.ferromicro.org/";
 export const GITHUB = "https://github.com/ferromicro";
 export const REPO = "https://github.com/ferromicro/ferroschem";
+export const EXAMPLES = GITHUB + "/ferroschem-examples/tree/main/";
 export const RELEASES = REPO + "/releases/latest";
 export const ISSUES = REPO + "/issues";
 export const WEBAPP = "https://schem.ferromicro.org/";

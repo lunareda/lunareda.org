@@ -1,0 +1,19 @@
+---
+// One FerroSchem window on the home page. The picture is a link: to the design it shows, or to
+// the guide for what it shows.
+import { url } from "../lib/links";
+
+export type Shot = { name: string; href: string; label: string; alt: string };
+type Props = { shot: Shot; first?: boolean };
+const { shot, first = false } = Astro.props;
+
+const WIDTHS = [640, 1280, 2048];
+const src = (w: number) => url(`img/home/${shot.name}-${w}.webp`);
+const srcset = WIDTHS.map((w) => `${src(w)} ${w}w`).join(", ");
+---
+<figure class="app-window">
+  <a href={shot.href}>
+    <img src={src(1280)} srcset={srcset} sizes="(min-width: 961px) 58vw, 100vw" width="2048" height="1332" alt={shot.alt} loading={first ? undefined : "lazy"} fetchpriority={first ? "high" : undefined} decoding="async" />
+    <span class="shot-link">{shot.label} <span aria-hidden="true">→</span></span>
+  </a>
+</figure>

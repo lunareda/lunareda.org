@@ -56,3 +56,20 @@
     if (wide.addEventListener) wide.addEventListener("change", close);
   }
 })();
+
+// The light and dark mode button. theme.js has already picked the mode.
+(function () {
+  "use strict";
+  var theme = window.FerroTheme;
+  var button = document.querySelector("[data-theme-toggle]");
+  if (!theme || !button) return;
+  function render(light) {
+    var name = light ? "Switch to dark mode" : "Switch to light mode";
+    button.setAttribute("aria-label", name);
+    button.title = name;
+  }
+  button.hidden = false;
+  button.addEventListener("click", theme.toggle);
+  theme.onChange(render);
+  render(theme.isLight());
+})();

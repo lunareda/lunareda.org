@@ -2,12 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import { url, DOCS, FERROLAYOUT_REPO } from "../../lib/links";
 ---
-<Base title="FerroLayout: open-source IC layout viewer" description="FerroLayout is a pure-Rust viewer for IC layouts in GDSII and Magic formats. It powers the layout viewer inside FerroSchem." section="ferrolayout">
+<Base title="FerroLayout: open-source IC layout editor" description="FerroLayout is a pure-Rust editor for IC layouts, built into FerroSchem. Draw and change GDSII layouts for open PDKs, with rule checks while you draw." section="ferrolayout">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">FerroLayout 0.1.0</p>
-    <h1>Look inside the layout.</h1>
-    <p class="lead">FerroLayout is a pure-Rust viewer for IC layouts. It powers the layout viewer in FerroSchem, where your DRC and LVS results open on the layout they came from.</p>
+    <p class="kicker">FerroLayout · IC layout editor</p>
+    <h1>Draw the layout beside its schematic.</h1>
+    <p class="lead">FerroLayout is a pure-Rust editor for IC layouts, built into FerroSchem. Draw or change a layout in its own tab, with your schematic beside it and your DRC and LVS results marked where they belong.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
       <a class="btn" href={FERROLAYOUT_REPO}>FerroLayout on GitHub</a>
@@ -15,18 +15,27 @@ import { url, DOCS, FERROLAYOUT_REPO } from "../../lib/links";
   </header>
 
   <ul class="feature-list">
-    <li><strong>Layout files.</strong> Reads GDSII (also gzipped) and Magic layouts, KLayout layer properties, and KLayout marker databases.</li>
-    <li><strong>Cells and layers.</strong> Browse the cell hierarchy and a searchable layer list, and switch display modes to see routing, devices or the PDK's own layer colours.</li>
-    <li><strong>Open PDKs.</strong> Layer profiles for SKY130, GF180MCU and IHP SG13G2.</li>
+    <li><strong>Drawing.</strong> Boxes, polygons, paths, vias and labels, with undo. Paths change layers with a via that follows the PDK's rules.</li>
+    <li><strong>From the schematic.</strong> Place the schematic's transistors, resistors and capacitors at their sizes. Thin lines show what is still to be wired.</li>
+    <li><strong>Checks while you draw.</strong> Live DRC marks breaches of the main width, spacing, area and enclosure rules. The full DRC and LVS run with Magic, KLayout and Netgen.</li>
+    <li><strong>Cells.</strong> Place cells from the PDK's libraries or from another GDSII file, and edit a cell where it stands.</li>
+    <li><strong>Layout files.</strong> Reads and writes GDSII (also gzipped), and shows Magic, LEF and DEF layouts.</li>
+    <li><strong>Layers.</strong> Browse the cell hierarchy and a searchable layer list, and switch display modes to see routing, devices or the PDK's own layer colours.</li>
+    <li><strong>Open PDKs.</strong> Layers and drawing rules for SKY130, GF180MCU and IHP SG13G2.</li>
     <li><strong>Tools.</strong> Rulers, net tracing, gates and cross sections.</li>
     <li><strong>Check results.</strong> DRC markers shown on the layout.</li>
     <li><strong>Headless.</strong> Summarise a layout or render it to SVG or PNG from the command line.</li>
   </ul>
 
+  <section class="panel" aria-labelledby="layout-standalone">
+    <h2 id="layout-standalone">On its own.</h2>
+    <p>FerroLayout is also a desktop app of its own, with a release separate from FerroSchem's. It draws and checks layouts, takes a SPICE netlist as the schematic, and does the same without a window from the command line. You can build it from source from the <a href={FERROLAYOUT_REPO}>FerroLayout repository</a>; its libraries are there too, for your own Rust programs.</p>
+  </section>
+
   <section class="panel" aria-labelledby="layout-use">
-    <h2 id="layout-use">Where to use it.</h2>
-    <p>In FerroSchem, open a layout from the Start page or from the layout check panels. FerroLayout's own desktop viewer and its Rust libraries are in the <a href={FERROLAYOUT_REPO}>FerroLayout repository</a>, to build from source. See the <a href={DOCS + "guides/layout/"}>layout guide</a> for running the checks.</p>
-    <p class="muted">FerroLayout is a viewer today: it shows layouts but does not edit them.</p>
+    <h2 id="layout-use">In FerroSchem.</h2>
+    <p>Choose New Layout in the File menu, or open a layout and press Edit. See the <a href={DOCS + "guides/layout/"}>layout guide</a> for drawing a layout and running the checks.</p>
+    <p class="muted">Layouts are saved as GDSII. Magic layouts can be viewed and checked, but not changed.</p>
   </section>
 </div>
 </Base>

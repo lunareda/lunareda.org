@@ -1,123 +1,123 @@
 ---
 import Base from "../layouts/Base.astro";
-import { url, DOCS, REPO, WEBAPP } from "../lib/links";
+import AppShot, { type Shot } from "../components/AppShot.astro";
+import { url, DOCS, EXAMPLES, REPO, WEBAPP } from "../lib/links";
 
-// Real FerroSchem windows, one beside each section, all framed like the hero. Each entry lists
-// the widths it was exported at (public/img/home/<name>-<width>.webp) and its pixel size at the
-// largest width, so the browser reserves the right space before the picture arrives.
-type Shot = { name: string; widths: number[]; w: number; h: number; alt: string };
+// Real FerroSchem windows, all framed alike. Each one was exported at WIDTHS
+// (public/img/home/<name>-<width>.webp) and leads to the design it shows, or to its guide.
 const shots: Record<string, Shot> = {
-  hero: { name: "hero", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem window with a transistor-level amplifier on the sheet and its simulated step response below" },
-  schem: { name: "schem", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem window with a transistor-level reference circuit on the sheet, its layers and instance list beside it, and its outputs swept over temperature below" },
-  wave: { name: "wave", widths: [640, 1280, 2048], w: 2048, h: 1399, alt: "FerroSchem window with a switching converter testbench and its SPICE directives on the sheet, and a floating FerroSignal window plotting the switch node and output with a cursor readout" },
-  digital: { name: "digital", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem window with a digital block on the sheet, its Verilog source open in the Digital panel, and the clock and divided output plotted below" },
-  pdk: { name: "pdk", widths: [640, 1280, 2048], w: 2048, h: 1400, alt: "FerroSchem Libraries page listing the installed SKY130, GF180MCU and IHP SG13G2 PDKs, the built-in symbol libraries and the optional SKY130 analog pack" },
-  layout: { name: "layout", widths: [640, 1280, 2048], w: 2048, h: 1392, alt: "FerroSchem window with a standard cell layout in the FerroLayout viewer, its cell and layer lists, ruler measurements, a cross-section through the cell, and a Layout Checks panel showing a clean DRC run" },
-  auto: { name: "auto", widths: [640, 1280, 2048], w: 2048, h: 1392, alt: "FerroSchem window with a small filter drawn by a Lua script in the Script Console below, and the AI Assistant panel beside it explaining how the circuit works" },
+  hero: { name: "hero", href: EXAMPLES + "two-stage-opamp", label: "Open this design on GitHub", alt: "FerroSchem window with the files of a workspace, a transistor-level amplifier on the sheet, the Inspector showing one transistor's properties, and the simulated step response below" },
+  schem: { name: "schem", href: EXAMPLES + "bandgap-reference", label: "Open this design on GitHub", alt: "FerroSchem window with a transistor-level reference circuit on the sheet, its layers and instance list beside it, and its outputs swept over temperature below" },
+  wave: { name: "wave", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "FerroSignal filling the FerroSchem window with three plots of a switching converter: output ripple, switch node and inductor current, with two cursors, their readouts and the signal list" },
+  digital: { name: "digital", href: EXAMPLES + "pwm-controller", label: "Open this design on GitHub", alt: "FerroSchem window with a Verilog module on the right, the waveforms of its test run on the left, and two passed tests in the Digital panel below" },
+  mixed: { name: "mixed", href: EXAMPLES + "pwm-led-driver", label: "Open this design on GitHub", alt: "FerroSchem window with a Verilog block and transistors on one schematic, the Verilog source beside it, and clock and output from one mixed simulation below" },
+  edit: { name: "layout-edit", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "Schematic of a logic gate beside its layout in the FerroLayout editor: a transistor marked in both, a guide line for the wire still to draw, and drawing tools with Live DRC" },
+  check: { name: "layout-check", href: EXAMPLES + "pwm-led-driver", label: "Open this design on GitHub", alt: "Chip layout of a standard cell block and its output stage in FerroSchem, with the layer list and a Layout Checks panel saying that the layout matches the schematic" },
+  pdk: { name: "pdk", href: DOCS + "guides/pdks/", label: "Read the PDK guide", alt: "FerroSchem Libraries page listing the installed SKY130, GF180MCU and IHP SG13G2 PDKs, the built-in symbol libraries and the optional SKY130 analog pack" },
+  auto: { name: "auto", href: DOCS + "reference/commands/", label: "See the commands", alt: "FerroSchem window with a small filter drawn by the Lua script in the Script Console below, and its simulated frequency response beside it" },
+  assistant: { name: "assistant", href: DOCS + "guides/agents/", label: "Read the assistant guide", alt: "FerroSchem window with a transistor-level amplifier on the sheet and the AI Assistant panel beside it, where two proposed changes of transistor widths wait to be approved or rejected" },
 };
-const src = (s: Shot, w: number) => url(`img/home/${s.name}-${w}.webp`);
-const srcset = (s: Shot) => s.widths.map((w) => `${src(s, w)} ${w}w`).join(", ");
-const SIZES = "(min-width: 961px) 58vw, 100vw";
 ---
-<Base title="FerroMicro: open-source EDA, forged in Rust" description="FerroSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
+<Base title="FerroMicro: open-source EDA, forged in Rust" description="FerroSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
 <section class="home-section hero" aria-labelledby="hero-title">
   <div class="panel">
     <p class="kicker">FerroSchem 0.1.0 · free and open source</p>
     <h1 id="hero-title">Open-source EDA, forged in Rust.</h1>
-    <p class="lead">Draw schematics, simulate with ngspice, view waveforms and check layouts in one app. It runs on your desktop or in your browser, free under GPL-3.0-or-later.</p>
+    <p class="lead">Draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. It runs on your desktop or in your browser, free under GPL-3.0-or-later.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
       <a class="btn" href={WEBAPP}>Open the web app</a>
     </div>
     <p class="platforms">Windows · macOS · Linux · Web · Phone browsers</p>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.hero, 1280)} srcset={srcset(shots.hero)} sizes={SIZES} width={shots.hero.w} height={shots.hero.h} alt={shots.hero.alt} decoding="async" fetchpriority="high" />
-  </figure>
+  <AppShot shot={shots.hero} first />
 </section>
 
 <section class="home-section feature" aria-labelledby="s-schem">
   <div class="panel">
     <p class="kicker">FerroSchem · schematic capture</p>
-    <h2 id="s-schem">Schematics in plain text, xschem files included.</h2>
-    <p>Place symbols, wire them up and catch electrical errors before you simulate. Save in FerroSchem's native <code>.fsch</code> format, plain text that reads well in a diff, or as xschem <code>.sch</code> files. Netlists come out as SPICE, Verilog or VHDL. Start from 55 basic symbols, 30 ready-made models and 17 example designs, or open a whole workspace of your own.</p>
+    <h2 id="s-schem">Draw your circuit and simulate it in one window.</h2>
+    <p>Place symbols, wire them up and catch electrical errors before you simulate. Arrange it your way: panels dock at the side you like or float over the sheet, and results can have a window of their own.</p>
+    <p>Designs are saved as plain text that reads well in a diff, and xschem <code>.sch</code> files open and save too. Netlists come out as SPICE, Verilog or VHDL.</p>
     <div class="btn-row">
       <a class="btn" href={url("ferroschem/")}>Explore FerroSchem</a>
     </div>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.schem, 1280)} srcset={srcset(shots.schem)} sizes={SIZES} width={shots.schem.w} height={shots.schem.h} alt={shots.schem.alt} loading="lazy" decoding="async" />
-  </figure>
+  <AppShot shot={shots.schem} />
 </section>
 
 <section class="home-section feature flip" aria-labelledby="s-wave">
   <div class="panel">
     <p class="kicker">FerroSignal · waveform viewer</p>
-    <h2 id="s-wave">Results open right beside the schematic.</h2>
-    <p>Run ngspice from the schematic, on your desktop or in the browser, and the results open beside it. Plot DC, transient and AC runs, measure them with cursors, and open VCD and FST files from digital simulators too.</p>
+    <h2 id="s-wave">See every signal, and measure it.</h2>
+    <p>Stack your signals in panes on one time axis, put down two cursors and read the values and the difference between them. Keep the viewer next to the schematic, or let it fill the window for a closer look.</p>
+    <p>It plots DC, transient and AC runs from ngspice, and VCD and FST files from digital simulators.</p>
     <div class="btn-row">
       <a class="btn" href={url("ferrosignal/")}>Explore FerroSignal</a>
     </div>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.wave, 1280)} srcset={srcset(shots.wave)} sizes={SIZES} width={shots.wave.w} height={shots.wave.h} alt={shots.wave.alt} loading="lazy" decoding="async" />
-  </figure>
+  <AppShot shot={shots.wave} />
 </section>
 
 <section class="home-section feature" aria-labelledby="s-digital">
   <div class="panel">
     <p class="kicker">Digital and mixed signal</p>
-    <h2 id="s-digital">Verilog and VHDL on the same sheet.</h2>
-    <p>Drop Verilog and VHDL modules onto a schematic as blocks and simulate them with Icarus Verilog, Verilator or GHDL, on their own or inside an analog run. ngspice's digital models run in the browser as well.</p>
+    <h2 id="s-digital">Digital on its own, or mixed with analog.</h2>
+    <p>Work on a digital design by itself: edit Verilog or VHDL, run its tests with Icarus Verilog, Verilator or GHDL, and read the waveforms beside the code.</p>
+    <p>Or put the module on a schematic as a block and simulate it together with your transistors, in one run on one time axis.</p>
     <div class="btn-row">
-      <a class="btn" href={DOCS + "guides/simulation/"}>Simulation guide</a>
+      <a class="btn" href={DOCS + "guides/digital/"}>Verilog and VHDL guide</a>
     </div>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.digital, 1280)} srcset={srcset(shots.digital)} sizes={SIZES} width={shots.digital.w} height={shots.digital.h} alt={shots.digital.alt} loading="lazy" decoding="async" />
-  </figure>
+  <div class="shot-pair">
+    <AppShot shot={shots.digital} />
+    <AppShot shot={shots.mixed} />
+  </div>
 </section>
 
 <section class="home-section feature flip" aria-labelledby="s-pdk">
   <div class="panel">
     <p class="kicker">Open-source PDKs</p>
-    <h2 id="s-pdk">Bring your PDK.</h2>
-    <p>Tested with the open-source SKY130, GF180MCU and IHP SG13G2 PDKs. FerroSchem finds an installed PDK by itself, or installs a SKY130 analog library pack when you ask for it. It simulates across process corners and temperatures and compares every run on one plot.</p>
+    <h2 id="s-pdk">All your PDKs in one place.</h2>
+    <p>The Libraries page lists every PDK on your computer with its symbols and models. FerroSchem finds an installed PDK by itself, or installs a SKY130 analog pack when you ask for it.</p>
+    <p>Tested with SKY130, GF180MCU and IHP SG13G2, across process corners and temperatures.</p>
     <div class="btn-row">
       <a class="btn" href={DOCS + "guides/pdks/"}>Set up a PDK</a>
     </div>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.pdk, 1280)} srcset={srcset(shots.pdk)} sizes={SIZES} width={shots.pdk.w} height={shots.pdk.h} alt={shots.pdk.alt} loading="lazy" decoding="async" />
-  </figure>
+  <AppShot shot={shots.pdk} />
 </section>
 
 <section class="home-section feature" aria-labelledby="s-layout">
   <div class="panel">
-    <p class="kicker">Layout checks</p>
-    <h2 id="s-layout">Check the layout against your schematic.</h2>
-    <p>FerroSchem runs DRC with Magic or KLayout and LVS with Magic and Netgen. It extracts parasitics so you can compare your simulation before and after layout, and shows GDSII and Magic layouts with the errors marked, in a viewer built on <a href={url("ferrolayout/")}>FerroLayout</a>.</p>
+    <p class="kicker">FerroLayout · layout editing and checks</p>
+    <h2 id="s-layout">Draw the layout, then check it against the schematic.</h2>
+    <p>Draw with <a href={url("ferrolayout/")}>FerroLayout</a>, built into FerroSchem. Keep the schematic beside the layout: pick a transistor in one and it is marked in the other, guide lines show the wires still to draw, and rule errors appear while you work.</p>
+    <p>When it is done, run DRC with Magic or KLayout and LVS with Magic and Netgen, and simulate again with the parasitics of the layout.</p>
     <div class="btn-row">
-      <a class="btn" href={DOCS + "guides/layout/"}>How to check a layout</a>
+      <a class="btn" href={DOCS + "guides/layout/"}>How to draw and check a layout</a>
     </div>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.layout, 1280)} srcset={srcset(shots.layout)} sizes={SIZES} width={shots.layout.w} height={shots.layout.h} alt={shots.layout.alt} loading="lazy" decoding="async" />
-  </figure>
+  <div class="shot-pair">
+    <AppShot shot={shots.edit} />
+    <AppShot shot={shots.check} />
+  </div>
 </section>
 
 <section class="home-section feature flip" aria-labelledby="s-auto">
   <div class="panel">
-    <p class="kicker">Automation</p>
-    <h2 id="s-auto">Script it, or bring your own AI agent.</h2>
-    <p>Every action is also a command, so you can drive FerroSchem from the command line, Python, Lua or Tcl. Connect an AI service, a model running on your own computer or a coding assistant if you want one: you review each edit before it is applied, and one undo takes it back. Turn AI features off and they are gone from the app.</p>
+    <p class="kicker">Automation and AI</p>
+    <h2 id="s-auto">Script it, or ask an assistant.</h2>
+    <p>Every action is also a command. A few lines of Lua can build and wire a circuit, and Python, Tcl and the command line work too.</p>
+    <p>Or connect an AI assistant of your choice, also one that runs on your own computer. It reads the open schematic, answers questions and proposes edits that you review before they are applied. Turn AI features off and they are gone from the app.</p>
     <div class="btn-row">
       <a class="btn" href={DOCS + "guides/agents/"}>Work with an agent</a>
     </div>
   </div>
-  <figure class="app-window">
-    <img src={src(shots.auto, 1280)} srcset={srcset(shots.auto)} sizes={SIZES} width={shots.auto.w} height={shots.auto.h} alt={shots.auto.alt} loading="lazy" decoding="async" />
-  </figure>
+  <div class="shot-pair">
+    <AppShot shot={shots.auto} />
+    <AppShot shot={shots.assistant} />
+  </div>
 </section>
 
 <section class="home-section solo" aria-labelledby="s-get">

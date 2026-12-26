@@ -159,6 +159,8 @@ body.home { background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 
 /* Solid, so the dot grid never shows through the words. */
 .home-section > .panel { background: var(--bg); }
 .home-section h1 { font-size: clamp(38px, 4.6vw, 60px); }
+.home-section.hero h1 { font-size: clamp(38px, 3.6vw, 52px); }
+.nowrap { white-space: nowrap; }
 
 /* Words beside an app window. The window gets the wider column so its labels stay legible;
    .flip puts it on the left so the page alternates as it scrolls. */

@@ -6,7 +6,7 @@ import { url, DOCS, EXAMPLES, REPO, WEBAPP } from "../lib/links";
 // Real LunarSchem windows, all framed alike. Each one was exported at WIDTHS
 // (public/img/home/<name>-<width>.webp) and leads to the design it shows, or to its guide.
 const shots: Record<string, Shot> = {
-  hero: { name: "hero", href: EXAMPLES + "two-stage-opamp", label: "Open this design on GitHub", alt: "LunarSchem window with the files of a workspace, a transistor-level amplifier on the sheet, the Inspector showing one transistor's properties, and the simulated step response below" },
+  hero: { name: "hero", href: EXAMPLES + "two-stage-opamp", label: "Open this design on GitHub", alt: "LunarSchem window with the files of a workspace, a transistor-level amplifier on the sheet, its chip layout beside it with the selected transistor highlighted in both, and the simulated step response below" },
   schem: { name: "schem", href: EXAMPLES + "bandgap-reference", label: "Open this design on GitHub", alt: "LunarSchem window with a transistor-level reference circuit on the sheet, its layers and instance list beside it, and its outputs swept over temperature below" },
   wave: { name: "wave", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "LunarWave filling the LunarSchem window with three plots of a switching converter: output ripple, switch node and inductor current, with two cursors, their readouts and the signal list" },
   digital: { name: "digital", href: EXAMPLES + "pwm-controller", label: "Open this design on GitHub", alt: "LunarSchem window with a Verilog module on the right, the waveforms of its test run on the left, and two passed tests in the Digital panel below" },
@@ -18,11 +18,11 @@ const shots: Record<string, Shot> = {
   assistant: { name: "assistant", href: DOCS + "guides/agents/", label: "Read the assistant guide", alt: "LunarSchem window with a transistor-level amplifier on the sheet and the AI Assistant panel beside it, where two proposed changes of transistor widths wait to be approved or rejected" },
 };
 ---
-<Base title="LunarEDA: open-source EDA, forged in Rust" description="LunarSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
+<Base title="LunarEDA: Open-Source Chip Design, from Schematic to Layout" description="LunarSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
 <section class="home-section hero" aria-labelledby="hero-title">
   <div class="panel">
-    <p class="kicker">LunarSchem 0.1.0 · free and open source</p>
-    <h1 id="hero-title">Open-source EDA, forged in Rust.</h1>
+    <p class="kicker">LunarSchem 0.1.0 · built in Rust</p>
+    <h1 id="hero-title"><span class="nowrap">Open-Source</span> Chip Design, from Schematic to Layout.</h1>
     <p class="lead">Draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. It runs on your desktop or in your browser, free under GPL-3.0-or-later.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>

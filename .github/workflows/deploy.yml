@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Every push to main publishes the site to GitHub Pages at ferromicro.org (custom domain set in
+# Every push to main publishes the site to GitHub Pages at lunareda.org (custom domain set in
 # the repository's Pages settings; public/CNAME carries it too). A daily run picks up new
 # videos in the tutorial playlist. Can also be run by hand.
 on:

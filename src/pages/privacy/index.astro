@@ -2,12 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import { url, REPO, ISSUES, WEBAPP } from "../../lib/links";
 ---
-<Base title="Privacy · FerroMicro" description="FerroMicro's website and FerroSchem collect no personal data: no accounts, no analytics, no tracking." section="privacy">
+<Base title="Privacy · LunarEDA" description="LunarEDA's website and LunarSchem collect no personal data: no accounts, no analytics, no tracking." section="privacy">
 <div class="page">
   <header class="page-head">
     <p class="kicker">Privacy</p>
     <h1>Nothing about you is collected.</h1>
-    <p class="lead">FerroMicro has no accounts, no analytics, no advertising and no crash reporting, on this website or in its apps.</p>
+    <p class="lead">LunarEDA has no accounts, no analytics, no advertising and no crash reporting, on this website or in its apps.</p>
   </header>
 
   <section class="panel" aria-labelledby="p-site">
@@ -18,15 +18,15 @@ import { url, REPO, ISSUES, WEBAPP } from "../../lib/links";
   </section>
 
   <section class="panel" aria-labelledby="p-app">
-    <h2 id="p-app">FerroSchem</h2>
-    <p>FerroSchem sends nothing about you or your designs to the FerroSchem project. Your schematics, libraries, results, settings and undo history stay on your device: in your files and the app's settings folder on the desktop, and in your browser's storage for the <a href={WEBAPP}>web app</a>.</p>
+    <h2 id="p-app">LunarSchem</h2>
+    <p>LunarSchem sends nothing about you or your designs to the LunarSchem project. Your schematics, libraries, results, settings and undo history stay on your device: in your files and the app's settings folder on the desktop, and in your browser's storage for the <a href={WEBAPP}>web app</a>.</p>
     <p>It connects to the internet only:</p>
     <ul class="steps">
       <li><strong>To check for updates</strong>, once a day in the desktop app. GitHub sees your network address and the app version. Turn it off in Preferences, Updates.</li>
       <li><strong>For downloads you start</strong>, such as the SkyWater 130 nm library pack, model files you approve, and AI models, each from the address shown first.</li>
       <li><strong>For AI features you set up.</strong> Your messages and the parts of the design the assistant reads go to the AI service you chose, under its own terms. Models on your own computer keep everything there. With "Show AI features" off, nothing is sent.</li>
     </ul>
-    <p>AI service keys are kept in the system keychain on the desktop, and only in memory in the web app. The full text is in FerroSchem's <a href={REPO + "/blob/main/PRIVACY.md"}>PRIVACY.md</a>.</p>
+    <p>AI service keys are kept in the system keychain on the desktop, and only in memory in the web app. The full text is in LunarSchem's <a href={REPO + "/blob/main/PRIVACY.md"}>PRIVACY.md</a>.</p>
   </section>
 
   <section class="panel" aria-labelledby="p-q">

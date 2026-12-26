@@ -39,7 +39,7 @@ for (const page of pages) {
   const ids = new Set(attrs(html, "[a-z0-9]+", "id"));
   const loads = [
     ...attrs(html, "script", "src"),
-    ...attrs(html, "link", "href").filter((h) => !/^https:\/\/ferromicro\.org/.test(h)),
+    ...attrs(html, "link", "href").filter((h) => !/^https:\/\/lunareda\.org/.test(h)),
     ...attrs(html, "img", "src"),
     ...attrs(html, "iframe", "src"),
   ];

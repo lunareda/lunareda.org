@@ -2,7 +2,7 @@
 // the lite page is on. Works without this script too; the page is plain HTML underneath.
 (function () {
   "use strict";
-  var lite = window.FerroLite;
+  var lite = window.LunarLite;
   if (!lite) return;
 
   var buttons = document.querySelectorAll("[data-lite-toggle]");
@@ -60,7 +60,7 @@
 // The light and dark mode button. theme.js has already picked the mode.
 (function () {
   "use strict";
-  var theme = window.FerroTheme;
+  var theme = window.LunarTheme;
   var button = document.querySelector("[data-theme-toggle]");
   if (!theme || !button) return;
   function render(light) {

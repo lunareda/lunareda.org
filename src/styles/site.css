@@ -1,4 +1,4 @@
-/* FerroMicro website: neutral greys with FerroSchem's orange, in a dark and a light mode. The lite page (html.lite) drops web fonts, animation and
+/* LunarEDA website: neutral greys with LunarSchem's orange, in a dark and a light mode. The lite page (html.lite) drops web fonts, animation and
    the moving canvas; see assets/js/lite.js. */
 
 @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -152,7 +152,7 @@ main { display: block; }
 .dots { background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 20px 20px; }
 
 /* ---------- home ---------- */
-/* A still dot grid behind the whole page, like FerroSchem's canvas. */
+/* A still dot grid behind the whole page, like LunarSchem's canvas. */
 body.home { background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.2px) 0 0 / 20px 20px; }
 
 .home-section { padding: clamp(36px, 7vw, 112px) var(--gutter); }
@@ -177,7 +177,7 @@ body.home { background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 
 .home-section.solo > .panel { max-width: 760px; }
 .platforms { font: 13px var(--font-mono); color: var(--muted); }
 
-/* App window: a real FerroSchem capture with its own title bar and rounded corners,
+/* App window: a real LunarSchem capture with its own title bar and rounded corners,
    so no frame is drawn around it. A soft glow in the accent colour sits behind it and a layered
    shadow lifts it off the dot grid. */
 .app-window { margin: 0; align-self: center; min-width: 0; position: relative; isolation: isolate; }

@@ -3,20 +3,20 @@ import Base from "../../layouts/Base.astro";
 import { url, DOCS, REPO, WEBAPP } from "../../lib/links";
 import heroSchematic from "../../drawings/hero-schematic.svg?raw";
 ---
-<Base title="FerroSchem: schematic capture and netlisting in Rust" description="FerroSchem is a free, open-source schematic editor that opens xschem files, simulates with ngspice, writes SPICE, Verilog and VHDL netlists, checks layouts, and runs on the desktop, in the browser and on phones." section="ferroschem">
+<Base title="LunarSchem: schematic capture and netlisting in Rust" description="LunarSchem is a free, open-source schematic editor that opens xschem files, simulates with ngspice, writes SPICE, Verilog and VHDL netlists, checks layouts, and runs on the desktop, in the browser and on phones." section="lunarschem">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">FerroSchem 0.1.0</p>
+    <p class="kicker">LunarSchem 0.1.0</p>
     <h1>Schematic capture that keeps up with you.</h1>
-    <p class="lead">Draw at transistor level or with blocks, check the sheet, simulate, netlist and check the layout, all in one window. FerroSchem is written in pure Rust and runs the same on Windows, macOS, Linux and in your browser.</p>
+    <p class="lead">Draw at transistor level or with blocks, check the sheet, simulate, netlist and check the layout, all in one window. LunarSchem is written in pure Rust and runs the same on Windows, macOS, Linux and in your browser.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
       <a class="btn" href={WEBAPP}>Open the web app</a>
       <a class="btn" href={REPO}>Source code</a>
     </div>
   </header>
 
-  <div class="figure dots" role="img" aria-label="A transistor-level amplifier drawn in FerroSchem">
+  <div class="figure dots" role="img" aria-label="A transistor-level amplifier drawn in LunarSchem">
     <svg viewBox="0 0 560 340">
 <Fragment set:html={heroSchematic} />
     </svg>
@@ -27,11 +27,11 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
     <p class="muted">Bring your existing work and keep it readable.</p>
   </section>
   <ul class="feature-list">
-    <li><strong>Native format.</strong> <code>.fsch</code> and <code>.fsym</code> are plain-text S-expressions that read well in a diff and a code review.</li>
+    <li><strong>Native format.</strong> <code>.lsch</code> and <code>.lsym</code> are plain-text S-expressions that read well in a diff and a code review.</li>
     <li><strong>xschem compatible.</strong> Open and save <code>.sch</code> and <code>.sym</code> files without losing anything, including symbols from open-source PDK libraries.</li>
     <li><strong>Hierarchy.</strong> Subcircuits live on their own sheets, each saved to its own file.</li>
     <li><strong>Symbol editor.</strong> Draw symbols, reorder pins, or make a symbol from a schematic.</li>
-    <li><strong>Workspaces.</strong> Open a project folder with its file tree, search and settings, and tell FerroSchem where your tools and libraries live, per project.</li>
+    <li><strong>Workspaces.</strong> Open a project folder with its file tree, search and settings, and tell LunarSchem where your tools and libraries live, per project.</li>
   </ul>
 
   <section class="section-title" aria-labelledby="parts">
@@ -40,8 +40,8 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
   <ul class="feature-list">
     <li><strong>Symbols and models.</strong> 55 basic symbols, from passives, sources and transistors to logic gates, and 30 ready-made models of common diodes, transistors, op-amps, regulators and timers.</li>
     <li><strong>Examples.</strong> 17 example designs, from basic to advanced, across analog, IC, digital and mixed-signal circuits.</li>
-    <li><strong>Open-source PDKs.</strong> An installed SKY130, GF180MCU or IHP SG13G2 PDK is found by itself. Without one, FerroSchem can install a SKY130 analog library pack when you ask for it.</li>
-    <li><strong>Your own models.</strong> Import a SPICE model file: FerroSchem checks it, makes a symbol for it and follows its <code>.include</code> lines through your workspace.</li>
+    <li><strong>Open-source PDKs.</strong> An installed SKY130, GF180MCU or IHP SG13G2 PDK is found by itself. Without one, LunarSchem can install a SKY130 analog library pack when you ask for it.</li>
+    <li><strong>Your own models.</strong> Import a SPICE model file: LunarSchem checks it, makes a symbol for it and follows its <code>.include</code> lines through your workspace.</li>
   </ul>
 
   <section class="section-title" aria-labelledby="check">
@@ -50,10 +50,10 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
   <ul class="feature-list">
     <li><strong>Netlists.</strong> Flat and hierarchical SPICE, Verilog and VHDL, with buses expanded for you.</li>
     <li><strong>Electrical rule check.</strong> Analog-aware rules catch shorts, floating inputs and clashing outputs before you simulate.</li>
-    <li><strong>Simulation.</strong> Run ngspice from the sheet and see the results in <a href={url("ferrosignal/")}>FerroSignal</a>. The desktop app brings ngspice 47 with it for when none is installed, and the web app runs ngspice in the browser. Sweep process corners and see every run on one plot.</li>
+    <li><strong>Simulation.</strong> Run ngspice from the sheet and see the results in <a href={url("lunarwave/")}>LunarWave</a>. The desktop app brings ngspice 47 with it for when none is installed, and the web app runs ngspice in the browser. Sweep process corners and see every run on one plot.</li>
     <li><strong>Verilog and VHDL.</strong> Use Verilog and VHDL modules as blocks on the schematic and simulate them with Icarus Verilog, Verilator or GHDL, on their own or inside an analog run.</li>
     <li><strong>Behavioural blocks.</strong> Use portable behavioural sources, Verilog-A models compiled with OpenVAF, and code models.</li>
-    <li><strong>Layout.</strong> Draw and change layouts with <a href={url("ferrolayout/")}>FerroLayout</a>, with rule errors marked while you draw. Run DRC with Magic or KLayout, LVS with Magic and Netgen, and parasitic extraction to compare simulations before and after layout.</li>
+    <li><strong>Layout.</strong> Draw and change layouts with <a href={url("lunarlayout/")}>LunarLayout</a>, with rule errors marked while you draw. Run DRC with Magic or KLayout, LVS with Magic and Netgen, and parasitic extraction to compare simulations before and after layout.</li>
   </ul>
 
   <section class="section-title" aria-labelledby="automate">
@@ -61,9 +61,9 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
   </section>
   <ul class="feature-list">
     <li><strong>Everything is a command.</strong> Every action in the window is also a command you can call from the command line, a script or the command palette.</li>
-    <li><strong>Scripting.</strong> Drive FerroSchem from Python, Lua or Tcl.</li>
+    <li><strong>Scripting.</strong> Drive LunarSchem from Python, Lua or Tcl.</li>
     <li><strong>Bring your own AI agent.</strong> An MCP server lets the agent of your choice read and edit the design. Every AI edit shows as a diff for you to accept, and undoes in one step. No model or key is bundled, and the desktop app keeps keys in the system keychain.</li>
-    <li><strong>Models on your own computer.</strong> FerroSchem finds model runners and coding assistants installed on your computer and can use them instead of an online service.</li>
+    <li><strong>Models on your own computer.</strong> LunarSchem finds model runners and coding assistants installed on your computer and can use them instead of an online service.</li>
     <li><strong>Model downloads you approve.</strong> An agent can ask to fetch a SPICE model from an address. Nothing downloads until you approve it, and the file is checked before it is imported.</li>
     <li><strong>AI off means off.</strong> Turn off "Show AI features" and every AI control is gone and nothing AI-related starts.</li>
   </ul>
@@ -75,7 +75,7 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
     <li><strong>History you can scrub.</strong> A timeline of every change, with diffs and bookmarks. Step back to any point, and get back edits you undid.</li>
     <li><strong>Recovery.</strong> The desktop app keeps a recovery copy of unsaved tabs, and can keep your undo history after you close a file.</li>
     <li><strong>Built not to crash.</strong> Memory-safe Rust with no unsafe code, written to treat every file as untrusted.</li>
-    <li><strong>Updates in the app.</strong> The desktop app checks once a day for a new release, signed by FerroMicro, and installs it when you click. You can turn the check off.</li>
+    <li><strong>Updates in the app.</strong> The desktop app checks once a day for a new release, signed by LunarEDA, and installs it when you click. You can turn the check off.</li>
     <li><strong>No tracking.</strong> No accounts, no analytics, no crash reports. Read the <a href={url("privacy/")}>privacy notes</a>.</li>
   </ul>
 
@@ -90,7 +90,7 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
 
   <section class="panel" aria-labelledby="learn-more">
     <h2 id="learn-more">Get started.</h2>
-    <p>Install FerroSchem from the <a href={url("download/")}>download page</a>, then follow the <a href={DOCS}>docs</a> from a first schematic to simulation, netlisting and layout checks. More on the <a href={url("learn/")}>Learn</a> page.</p>
+    <p>Install LunarSchem from the <a href={url("download/")}>download page</a>, then follow the <a href={DOCS}>docs</a> from a first schematic to simulation, netlisting and layout checks. More on the <a href={url("learn/")}>Learn</a> page.</p>
   </section>
 </div>
 </Base>

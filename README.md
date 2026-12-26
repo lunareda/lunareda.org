@@ -1,6 +1,6 @@
-# ferromicro.org
+# lunareda.org
 
-The website for FerroMicro: the home of FerroSchem, FerroSignal and FerroLayout. Built with
+The website for LunarEDA: the home of LunarSchem, LunarWave and LunarLayout. Built with
 [Astro](https://astro.build) as a fully static site.
 
 ## Work on it
@@ -17,11 +17,11 @@ npm run waves     # redraw the waveforms from ngspice (only after changing sim/;
 ## How it is put together
 
 - `src/pages/`: one file per page. `src/layouts/Base.astro` holds the head, navigation and footer.
-- `public/img/home/`: real FerroSchem desktop screenshots on the home page, each at 640, 1280 and
+- `public/img/home/`: real LunarSchem desktop screenshots on the home page, each at 640, 1280 and
   2048 px. They are taken from a 1280 x 832 window on a 2x display with the interface zoomed out
   two steps, and converted with `cwebp -q 80 -m 6 -resize <width> 0`. The designs come from the
-  FerroSchem examples repository; `src/pages/index.astro` says which one each picture links to.
-- `src/drawings/`: the amplifier drawn as SVG (`hero-*.svg`) for the FerroSchem and FerroSignal
+  LunarSchem examples repository; `src/pages/index.astro` says which one each picture links to.
+- `src/drawings/`: the amplifier drawn as SVG (`hero-*.svg`) for the LunarSchem and LunarWave
   pages, drawn to be electrically correct.
 - `sim/`: the ngspice netlist of that amplifier. `scripts/plot-waves.mjs` runs it and writes
   `hero-waveform.svg`; do not edit that file by hand. When the circuit changes, change its
@@ -45,8 +45,8 @@ and memory signals exist only in some browsers; core count and reduced motion wo
 ## Publishing
 
 Every push to `main` builds the site (`npm run check`) and publishes it to GitHub Pages at
-ferromicro.org (`.github/workflows/deploy.yml`; the domain is in `public/CNAME` and the
-repository's Pages settings). The Download buttons open the latest FerroSchem release page
+lunareda.org (`.github/workflows/deploy.yml`; the domain is in `public/CNAME` and the
+repository's Pages settings). The Download buttons open the latest LunarSchem release page
 (`src/lib/links.ts`). Video tutorials go on the Learn page when they are published.
 
 ## Licence
@@ -55,7 +55,7 @@ repository's Pages settings). The Download buttons open the latest FerroSchem re
   in [`LICENSE`](LICENSE).
 - **Content** (the words on the pages and the drawings in `src/drawings/`): Creative Commons
   Attribution 4.0 International (CC BY 4.0), in [`LICENSE-CONTENT`](LICENSE-CONTENT). Credit
-  "FerroMicro" and link to ferromicro.org when you reuse it.
+  "LunarEDA" and link to lunareda.org when you reuse it.
 - **Fonts** in `src/assets/fonts/` keep their own SIL Open Font License, in `public/licenses/`.
-- The FerroMicro, FerroSchem, FerroSignal and FerroLayout names and the logos are covered by neither licence; they
-  follow the FerroMicro brand and trademark policy.
+- The LunarEDA, LunarSchem, LunarWave and LunarLayout names and the logos are covered by neither licence; they
+  follow the LunarEDA brand and trademark policy.

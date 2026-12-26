@@ -6,20 +6,20 @@ export function url(path: string): string {
   return base + path.replace(/^\//, "");
 }
 
-export const DOCS = "https://docs.ferromicro.org/";
-export const GITHUB = "https://github.com/ferromicro";
-export const REPO = "https://github.com/ferromicro/ferroschem";
-export const EXAMPLES = GITHUB + "/ferroschem-examples/tree/main/";
+export const DOCS = "https://docs.lunareda.org/";
+export const GITHUB = "https://github.com/lunareda";
+export const REPO = "https://github.com/lunareda/lunarschem";
+export const EXAMPLES = GITHUB + "/lunarschem-examples/tree/main/";
 export const RELEASES = REPO + "/releases/latest";
 export const ISSUES = REPO + "/issues";
-export const WEBAPP = "https://schem.ferromicro.org/";
-export const FERROSIGNAL_REPO = "https://github.com/ferromicro/ferrosignal";
-export const FERROLAYOUT_REPO = "https://github.com/ferromicro/ferrolayout";
+export const WEBAPP = "https://schem.lunareda.org/";
+export const LUNARWAVE_REPO = "https://github.com/lunareda/lunarwave";
+export const LUNARLAYOUT_REPO = "https://github.com/lunareda/lunarlayout";
 
 export const NAV: { label: string; href: string; section?: string }[] = [
-  { label: "FerroSchem", href: url("ferroschem/"), section: "ferroschem" },
-  { label: "FerroSignal", href: url("ferrosignal/"), section: "ferrosignal" },
-  { label: "FerroLayout", href: url("ferrolayout/"), section: "ferrolayout" },
+  { label: "LunarSchem", href: url("lunarschem/"), section: "lunarschem" },
+  { label: "LunarWave", href: url("lunarwave/"), section: "lunarwave" },
+  { label: "LunarLayout", href: url("lunarlayout/"), section: "lunarlayout" },
   { label: "Learn", href: url("learn/"), section: "learn" },
   { label: "Docs", href: DOCS },
   { label: "GitHub", href: GITHUB },

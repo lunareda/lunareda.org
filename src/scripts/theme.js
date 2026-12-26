@@ -2,7 +2,7 @@
 // the visitor uses the button in the header; that choice is remembered on this device.
 (function () {
   "use strict";
-  var KEY = "ferromicro-theme";
+  var KEY = "lunareda-theme";
   var root = document.documentElement;
   var device = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   var listeners = [];
@@ -19,7 +19,7 @@
     if (bar) bar.setAttribute("content", light ? "#f8f8f6" : "#1b1d1f");
     for (var i = 0; i < listeners.length; i++) listeners[i](light);
   }
-  window.FerroTheme = {
+  window.LunarTheme = {
     isLight: isLight,
     onChange: function (fn) { listeners.push(fn); },
     toggle: function () {

@@ -11,8 +11,8 @@ Rules for anyone, person or agent, who changes this site.
 
 ## Content
 - Never name a commercial or closed-source product. Describe the feature instead. Open-source
-  tools FerroSchem works with (xschem, ngspice, OpenVAF, Magic, KLayout) are fine.
-- Claim only what the released FerroSchem and FerroSignal actually do.
+  tools LunarSchem works with (xschem, ngspice, OpenVAF, Magic, KLayout) are fine.
+- Claim only what the released LunarSchem and LunarWave actually do.
 - Circuits on the site must be electrically correct: real topologies, correct pin order and
   feedback polarity. Do not label circuits by name on the page.
 

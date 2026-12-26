@@ -2,7 +2,7 @@
 // finished page, so that no page has to remember it.
 import { defineMiddleware } from "astro:middleware";
 
-const OUTSIDE = /<a\b((?:[^>"]|"[^"]*")*\shref="https?:\/\/(?!ferromicro\.org)[^"]*"(?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/a>/g;
+const OUTSIDE = /<a\b((?:[^>"]|"[^"]*")*\shref="https?:\/\/(?!lunareda\.org)[^"]*"(?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/a>/g;
 
 export const onRequest = defineMiddleware(async (_context, next) => {
   const response = await next();

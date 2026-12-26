@@ -1,16 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, FERROLAYOUT_REPO } from "../../lib/links";
+import { url, DOCS, LUNARLAYOUT_REPO } from "../../lib/links";
 ---
-<Base title="FerroLayout: open-source IC layout editor" description="FerroLayout is a pure-Rust editor for IC layouts, built into FerroSchem. Draw and change GDSII layouts for open PDKs, with rule checks while you draw." section="ferrolayout">
+<Base title="LunarLayout: open-source IC layout editor" description="LunarLayout is a pure-Rust editor for IC layouts, built into LunarSchem. Draw and change GDSII layouts for open PDKs, with rule checks while you draw." section="lunarlayout">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">FerroLayout · IC layout editor</p>
+    <p class="kicker">LunarLayout · IC layout editor</p>
     <h1>Draw the layout beside its schematic.</h1>
-    <p class="lead">FerroLayout is a pure-Rust editor for IC layouts, built into FerroSchem. Draw or change a layout in its own tab, with your schematic beside it and your DRC and LVS results marked where they belong.</p>
+    <p class="lead">LunarLayout is a pure-Rust editor for IC layouts, built into LunarSchem. Draw or change a layout in its own tab, with your schematic beside it and your DRC and LVS results marked where they belong.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
-      <a class="btn" href={FERROLAYOUT_REPO}>FerroLayout on GitHub</a>
+      <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
+      <a class="btn" href={LUNARLAYOUT_REPO}>LunarLayout on GitHub</a>
     </div>
   </header>
 
@@ -29,11 +29,11 @@ import { url, DOCS, FERROLAYOUT_REPO } from "../../lib/links";
 
   <section class="panel" aria-labelledby="layout-standalone">
     <h2 id="layout-standalone">On its own.</h2>
-    <p>FerroLayout is also a desktop app of its own, with a release separate from FerroSchem's. It draws and checks layouts, takes a SPICE netlist as the schematic, and does the same without a window from the command line. You can build it from source from the <a href={FERROLAYOUT_REPO}>FerroLayout repository</a>; its libraries are there too, for your own Rust programs.</p>
+    <p>LunarLayout is also a desktop app of its own, with a release separate from LunarSchem's. It draws and checks layouts, takes a SPICE netlist as the schematic, and does the same without a window from the command line. You can build it from source from the <a href={LUNARLAYOUT_REPO}>LunarLayout repository</a>; its libraries are there too, for your own Rust programs.</p>
   </section>
 
   <section class="panel" aria-labelledby="layout-use">
-    <h2 id="layout-use">In FerroSchem.</h2>
+    <h2 id="layout-use">In LunarSchem.</h2>
     <p>Choose New Layout in the File menu, or open a layout and press Edit. See the <a href={DOCS + "guides/layout/"}>layout guide</a> for drawing a layout and running the checks.</p>
     <p class="muted">Layouts are saved as GDSII. Magic layouts can be viewed and checked, but not changed.</p>
   </section>

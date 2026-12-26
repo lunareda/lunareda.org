@@ -2,12 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import { url, GITHUB, REPO, ISSUES } from "../../lib/links";
 ---
-<Base title="About FerroMicro" description="FerroMicro builds free, open-source tools for designing chips and circuits, written in Rust, for the desktop and the browser." section="about">
+<Base title="About LunarEDA" description="LunarEDA builds free, open-source tools for designing chips and circuits, written in Rust, for the desktop and the browser." section="about">
 <div class="page">
   <header class="page-head">
     <p class="kicker">About</p>
     <h1>Open tools for open silicon.</h1>
-    <p class="lead">FerroMicro builds a suite of free, open-source design tools for chips and circuits, written in pure Rust and released under GPL-3.0-or-later.</p>
+    <p class="lead">LunarEDA builds a suite of free, open-source design tools for chips and circuits, written in pure Rust and released under GPL-3.0-or-later.</p>
   </header>
 
   <ul class="feature-list">
@@ -22,20 +22,20 @@ import { url, GITHUB, REPO, ISSUES } from "../../lib/links";
     <h2 id="suite">The suite</h2>
   </section>
   <div class="grid">
-    <article class="card"><h3>FerroSchem</h3><p>Schematic capture, simulation, netlisting and layout checks.</p><p><a href={url("ferroschem/")}>More about FerroSchem</a></p></article>
-    <article class="card"><h3>FerroSignal</h3><p>The waveform viewer, built into FerroSchem and also a standalone app.</p><p><a href={url("ferrosignal/")}>More about FerroSignal</a></p></article>
-    <article class="card"><h3>FerroLayout</h3><p>The IC layout editor, built into FerroSchem and also a standalone app.</p><p><a href={url("ferrolayout/")}>More about FerroLayout</a></p></article>
+    <article class="card"><h3>LunarSchem</h3><p>Schematic capture, simulation, netlisting and layout checks.</p><p><a href={url("lunarschem/")}>More about LunarSchem</a></p></article>
+    <article class="card"><h3>LunarWave</h3><p>The waveform viewer, built into LunarSchem and also a standalone app.</p><p><a href={url("lunarwave/")}>More about LunarWave</a></p></article>
+    <article class="card"><h3>LunarLayout</h3><p>The IC layout editor, built into LunarSchem and also a standalone app.</p><p><a href={url("lunarlayout/")}>More about LunarLayout</a></p></article>
   </div>
 
   <section class="panel" aria-labelledby="involved">
     <h2 id="involved">Get involved</h2>
-    <p>FerroMicro is developed in the open on <a href={GITHUB}>GitHub</a>. Bug reports, ideas and pull requests are welcome: start with <a href={ISSUES}>FerroSchem's issues</a> and the contributing notes in its <a href={REPO}>repository</a>.</p>
+    <p>LunarEDA is developed in the open on <a href={GITHUB}>GitHub</a>. Bug reports, ideas and pull requests are welcome: start with <a href={ISSUES}>LunarSchem's issues</a> and the contributing notes in its <a href={REPO}>repository</a>.</p>
   </section>
 
   <section class="panel" aria-labelledby="legal">
     <h2 id="legal">Licence and names</h2>
-    <p>The software is licensed under GPL-3.0-or-later; FerroSchem's <a href={REPO + "/blob/main/NOTICE"}>NOTICE</a> holds its additional terms, and <a href={REPO + "/blob/main/ATTRIBUTION.md"}>ATTRIBUTION.md</a> lists third-party work. This website's code is also under GPL-3.0-or-later, and its words and drawings are under CC BY 4.0, so you can reuse them as long as you credit FerroMicro. The FerroMicro product names and logos are not covered by these licences; see the <a href={REPO + "/blob/main/TRADEMARK.md"}>brand and trademark policy</a>.</p>
-    <p class="muted">FerroSchem reads and writes xschem files and uses ngspice for simulation. FerroMicro is an independent project, not affiliated with the xschem project or the ngspice project.</p>
+    <p>The software is licensed under GPL-3.0-or-later; LunarSchem's <a href={REPO + "/blob/main/NOTICE"}>NOTICE</a> holds its additional terms, and <a href={REPO + "/blob/main/ATTRIBUTION.md"}>ATTRIBUTION.md</a> lists third-party work. This website's code is also under GPL-3.0-or-later, and its words and drawings are under CC BY 4.0, so you can reuse them as long as you credit LunarEDA. The LunarEDA product names and logos are not covered by these licences; see the <a href={REPO + "/blob/main/TRADEMARK.md"}>brand and trademark policy</a>.</p>
+    <p class="muted">LunarSchem reads and writes xschem files and uses ngspice for simulation. LunarEDA is an independent project, not affiliated with the xschem project or the ngspice project.</p>
   </section>
 </div>
 </Base>

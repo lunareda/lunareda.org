@@ -3,29 +3,29 @@ import Base from "../layouts/Base.astro";
 import AppShot, { type Shot } from "../components/AppShot.astro";
 import { url, DOCS, EXAMPLES, REPO, WEBAPP } from "../lib/links";
 
-// Real FerroSchem windows, all framed alike. Each one was exported at WIDTHS
+// Real LunarSchem windows, all framed alike. Each one was exported at WIDTHS
 // (public/img/home/<name>-<width>.webp) and leads to the design it shows, or to its guide.
 const shots: Record<string, Shot> = {
-  hero: { name: "hero", href: EXAMPLES + "two-stage-opamp", label: "Open this design on GitHub", alt: "FerroSchem window with the files of a workspace, a transistor-level amplifier on the sheet, the Inspector showing one transistor's properties, and the simulated step response below" },
-  schem: { name: "schem", href: EXAMPLES + "bandgap-reference", label: "Open this design on GitHub", alt: "FerroSchem window with a transistor-level reference circuit on the sheet, its layers and instance list beside it, and its outputs swept over temperature below" },
-  wave: { name: "wave", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "FerroSignal filling the FerroSchem window with three plots of a switching converter: output ripple, switch node and inductor current, with two cursors, their readouts and the signal list" },
-  digital: { name: "digital", href: EXAMPLES + "pwm-controller", label: "Open this design on GitHub", alt: "FerroSchem window with a Verilog module on the right, the waveforms of its test run on the left, and two passed tests in the Digital panel below" },
-  mixed: { name: "mixed", href: EXAMPLES + "pwm-led-driver", label: "Open this design on GitHub", alt: "FerroSchem window with a Verilog block and transistors on one schematic, the Verilog source beside it, and clock and output from one mixed simulation below" },
-  edit: { name: "layout-edit", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "Schematic of a logic gate beside its layout in the FerroLayout editor: a transistor marked in both, a guide line for the wire still to draw, and drawing tools with Live DRC" },
-  check: { name: "layout-check", href: EXAMPLES + "pwm-led-driver", label: "Open this design on GitHub", alt: "Chip layout of a standard cell block and its output stage in FerroSchem, with the layer list and a Layout Checks panel saying that the layout matches the schematic" },
-  pdk: { name: "pdk", href: DOCS + "guides/pdks/", label: "Read the PDK guide", alt: "FerroSchem Libraries page listing the installed SKY130, GF180MCU and IHP SG13G2 PDKs, the built-in symbol libraries and the optional SKY130 analog pack" },
-  auto: { name: "auto", href: DOCS + "reference/commands/", label: "See the commands", alt: "FerroSchem window with a small filter drawn by the Lua script in the Script Console below, and its simulated frequency response beside it" },
-  assistant: { name: "assistant", href: DOCS + "guides/agents/", label: "Read the assistant guide", alt: "FerroSchem window with a transistor-level amplifier on the sheet and the AI Assistant panel beside it, where two proposed changes of transistor widths wait to be approved or rejected" },
+  hero: { name: "hero", href: EXAMPLES + "two-stage-opamp", label: "Open this design on GitHub", alt: "LunarSchem window with the files of a workspace, a transistor-level amplifier on the sheet, the Inspector showing one transistor's properties, and the simulated step response below" },
+  schem: { name: "schem", href: EXAMPLES + "bandgap-reference", label: "Open this design on GitHub", alt: "LunarSchem window with a transistor-level reference circuit on the sheet, its layers and instance list beside it, and its outputs swept over temperature below" },
+  wave: { name: "wave", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "LunarWave filling the LunarSchem window with three plots of a switching converter: output ripple, switch node and inductor current, with two cursors, their readouts and the signal list" },
+  digital: { name: "digital", href: EXAMPLES + "pwm-controller", label: "Open this design on GitHub", alt: "LunarSchem window with a Verilog module on the right, the waveforms of its test run on the left, and two passed tests in the Digital panel below" },
+  mixed: { name: "mixed", href: EXAMPLES + "pwm-led-driver", label: "Open this design on GitHub", alt: "LunarSchem window with a Verilog block and transistors on one schematic, the Verilog source beside it, and clock and output from one mixed simulation below" },
+  edit: { name: "layout-edit", href: EXAMPLES + "buck-converter", label: "Open this design on GitHub", alt: "Schematic of a logic gate beside its layout in the LunarLayout editor: a transistor marked in both, a guide line for the wire still to draw, and drawing tools with Live DRC" },
+  check: { name: "layout-check", href: EXAMPLES + "pwm-led-driver", label: "Open this design on GitHub", alt: "Chip layout of a standard cell block and its output stage in LunarSchem, with the layer list and a Layout Checks panel saying that the layout matches the schematic" },
+  pdk: { name: "pdk", href: DOCS + "guides/pdks/", label: "Read the PDK guide", alt: "LunarSchem Libraries page listing the installed SKY130, GF180MCU and IHP SG13G2 PDKs, the built-in symbol libraries and the optional SKY130 analog pack" },
+  auto: { name: "auto", href: DOCS + "reference/commands/", label: "See the commands", alt: "LunarSchem window with a small filter drawn by the Lua script in the Script Console below, and its simulated frequency response beside it" },
+  assistant: { name: "assistant", href: DOCS + "guides/agents/", label: "Read the assistant guide", alt: "LunarSchem window with a transistor-level amplifier on the sheet and the AI Assistant panel beside it, where two proposed changes of transistor widths wait to be approved or rejected" },
 };
 ---
-<Base title="FerroMicro: open-source EDA, forged in Rust" description="FerroSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
+<Base title="LunarEDA: open-source EDA, forged in Rust" description="LunarSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
 <section class="home-section hero" aria-labelledby="hero-title">
   <div class="panel">
-    <p class="kicker">FerroSchem 0.1.0 · free and open source</p>
+    <p class="kicker">LunarSchem 0.1.0 · free and open source</p>
     <h1 id="hero-title">Open-source EDA, forged in Rust.</h1>
     <p class="lead">Draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. It runs on your desktop or in your browser, free under GPL-3.0-or-later.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
       <a class="btn" href={WEBAPP}>Open the web app</a>
     </div>
     <p class="platforms">Windows · macOS · Linux · Web · Phone browsers</p>
@@ -35,12 +35,12 @@ const shots: Record<string, Shot> = {
 
 <section class="home-section feature" aria-labelledby="s-schem">
   <div class="panel">
-    <p class="kicker">FerroSchem · schematic capture</p>
+    <p class="kicker">LunarSchem · schematic capture</p>
     <h2 id="s-schem">Draw your circuit and simulate it in one window.</h2>
     <p>Place symbols, wire them up and catch electrical errors before you simulate. Arrange it your way: panels dock at the side you like or float over the sheet, and results can have a window of their own.</p>
     <p>Designs are saved as plain text that reads well in a diff, and xschem <code>.sch</code> files open and save too. Netlists come out as SPICE, Verilog or VHDL.</p>
     <div class="btn-row">
-      <a class="btn" href={url("ferroschem/")}>Explore FerroSchem</a>
+      <a class="btn" href={url("lunarschem/")}>Explore LunarSchem</a>
     </div>
   </div>
   <AppShot shot={shots.schem} />
@@ -48,12 +48,12 @@ const shots: Record<string, Shot> = {
 
 <section class="home-section feature flip" aria-labelledby="s-wave">
   <div class="panel">
-    <p class="kicker">FerroSignal · waveform viewer</p>
+    <p class="kicker">LunarWave · waveform viewer</p>
     <h2 id="s-wave">See every signal, and measure it.</h2>
     <p>Stack your signals in panes on one time axis, put down two cursors and read the values and the difference between them. Keep the viewer next to the schematic, or let it fill the window for a closer look.</p>
     <p>It plots DC, transient and AC runs from ngspice, and VCD and FST files from digital simulators.</p>
     <div class="btn-row">
-      <a class="btn" href={url("ferrosignal/")}>Explore FerroSignal</a>
+      <a class="btn" href={url("lunarwave/")}>Explore LunarWave</a>
     </div>
   </div>
   <AppShot shot={shots.wave} />
@@ -79,7 +79,7 @@ const shots: Record<string, Shot> = {
   <div class="panel">
     <p class="kicker">Open-source PDKs</p>
     <h2 id="s-pdk">All your PDKs in one place.</h2>
-    <p>The Libraries page lists every PDK on your computer with its symbols and models. FerroSchem finds an installed PDK by itself, or installs a SKY130 analog pack when you ask for it.</p>
+    <p>The Libraries page lists every PDK on your computer with its symbols and models. LunarSchem finds an installed PDK by itself, or installs a SKY130 analog pack when you ask for it.</p>
     <p>Tested with SKY130, GF180MCU and IHP SG13G2, across process corners and temperatures.</p>
     <div class="btn-row">
       <a class="btn" href={DOCS + "guides/pdks/"}>Set up a PDK</a>
@@ -90,9 +90,9 @@ const shots: Record<string, Shot> = {
 
 <section class="home-section feature" aria-labelledby="s-layout">
   <div class="panel">
-    <p class="kicker">FerroLayout · layout editing and checks</p>
+    <p class="kicker">LunarLayout · layout editing and checks</p>
     <h2 id="s-layout">Draw the layout, then check it against the schematic.</h2>
-    <p>Draw with <a href={url("ferrolayout/")}>FerroLayout</a>, built into FerroSchem. Keep the schematic beside the layout: pick a transistor in one and it is marked in the other, guide lines show the wires still to draw, and rule errors appear while you work.</p>
+    <p>Draw with <a href={url("lunarlayout/")}>LunarLayout</a>, built into LunarSchem. Keep the schematic beside the layout: pick a transistor in one and it is marked in the other, guide lines show the wires still to draw, and rule errors appear while you work.</p>
     <p>When it is done, run DRC with Magic or KLayout and LVS with Magic and Netgen, and simulate again with the parasitics of the layout.</p>
     <div class="btn-row">
       <a class="btn" href={DOCS + "guides/layout/"}>How to draw and check a layout</a>
@@ -124,9 +124,9 @@ const shots: Record<string, Shot> = {
   <div class="panel">
     <p class="kicker">Version 0.1.0</p>
     <h2 id="s-get">Free and open source.</h2>
-    <p>FerroSchem is released under GPL-3.0-or-later, for Windows, macOS and Linux, and as a web app that works on phones and tablets too, with touch controls. The desktop app keeps itself up to date, and nothing about you or your designs is collected.</p>
+    <p>LunarSchem is released under GPL-3.0-or-later, for Windows, macOS and Linux, and as a web app that works on phones and tablets too, with touch controls. The desktop app keeps itself up to date, and nothing about you or your designs is collected.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={url("download/")}>Download FerroSchem</a>
+      <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
       <a class="btn" href={WEBAPP}>Open the web app</a>
       <a class="btn" href={DOCS}>Read the docs</a>
       <a class="btn" href={REPO}>Source code</a>

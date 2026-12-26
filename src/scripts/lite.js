@@ -11,7 +11,7 @@
 // whether a connection is metered, so Data Saver is the closest sign.
 (function () {
   "use strict";
-  var KEY = "ferromicro-lite";
+  var KEY = "lunareda-lite";
   var root = document.documentElement;
   var listeners = [];
 
@@ -66,7 +66,7 @@
     apply();
   }
 
-  window.FerroLite = {
+  window.LunarLite = {
     isOn: isOn,
     describe: describe,
     onChange: function (fn) { listeners.push(fn); },

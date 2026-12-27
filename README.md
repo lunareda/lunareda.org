@@ -68,11 +68,7 @@ motion work everywhere.
 
 </details>
 
-## Publishing
-
-Every push to `main` builds the site and publishes it to GitHub Pages at lunareda.org (`.github/workflows/deploy.yml`; the
-domain is in `public/CNAME` and the repository's Pages settings). The Download buttons open the latest LunarSchem release
-page (`src/lib/links.ts`).
+Every push to `main` builds the site and publishes it with GitHub Pages at [lunareda.org](https://lunareda.org).
 
 ## Licence
 

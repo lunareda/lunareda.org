@@ -123,6 +123,10 @@ html.light .theme-toggle .sun, html:not(.light) .theme-toggle .moon { display: n
 .btn:hover { border-color: var(--muted); color: var(--text); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn-primary:hover { background: #fabd2f; border-color: #fabd2f; color: var(--on-accent); }
+.btn-soon,
+.btn-soon:hover,
+.btn-primary.btn-soon,
+.btn-primary.btn-soon:hover { background: transparent; border-color: var(--line-strong); border-style: dashed; color: var(--muted); font-weight: 500; cursor: default; }
 .btn-small { min-height: 38px; padding: 7px 13px; font-size: 14px; background: var(--bg-soft); }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
 

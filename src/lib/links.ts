@@ -13,6 +13,10 @@ export const EXAMPLES = GITHUB + "/lunarschem-examples/tree/main/";
 export const RELEASES = REPO + "/releases/latest";
 export const ISSUES = REPO + "/issues";
 export const WEBAPP = "https://schem.lunareda.org/";
+
+// Until the first release is out, links to the downloads and the web app show "coming soon"
+// (src/components/ReleaseLink.astro). Set this to true when release build 1 is published.
+export const RELEASED = false;
 export const LUNARWAVE_REPO = "https://github.com/lunareda/lunarwave";
 export const LUNARLAYOUT_REPO = "https://github.com/lunareda/lunarlayout";
 

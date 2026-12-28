@@ -17,6 +17,7 @@ const shots: Record<string, Shot> = {
   auto: { name: "auto", href: DOCS + "reference/commands/", label: "See the commands", alt: "LunarSchem window with a small filter drawn by the Lua script in the Script Console below, and its simulated frequency response beside it" },
   assistant: { name: "assistant", href: DOCS + "guides/agents/", label: "Read the assistant guide", alt: "LunarSchem window with a transistor-level amplifier on the sheet and the AI Assistant panel beside it, where two proposed changes of transistor widths wait to be approved or rejected" },
 };
+import ReleaseLink from "../components/ReleaseLink.astro";
 ---
 <Base title="LunarEDA: Open-Source Chip Design, from Schematic to Layout" description="LunarSchem 0.1.0: draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. Free and open source for Windows, macOS, Linux and the browser." bodyClass="home">
 <section class="home-section hero" aria-labelledby="hero-title">
@@ -26,7 +27,7 @@ const shots: Record<string, Shot> = {
     <p class="lead">Draw schematics, simulate with ngspice, view waveforms, and draw and check layouts in one app. It runs on your desktop or in your browser, free under GPL-3.0-or-later.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
-      <a class="btn" href={WEBAPP}>Open the web app</a>
+      <ReleaseLink class="btn" href={WEBAPP} soon="Web app coming soon">Open the web app</ReleaseLink>
     </div>
     <p class="platforms">Windows · macOS · Linux · Web · Phone browsers</p>
   </div>
@@ -127,7 +128,7 @@ const shots: Record<string, Shot> = {
     <p>LunarSchem is released under GPL-3.0-or-later, for Windows, macOS and Linux, and as a web app that works on phones and tablets too, with touch controls. The desktop app keeps itself up to date, and nothing about you or your designs is collected.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
-      <a class="btn" href={WEBAPP}>Open the web app</a>
+      <ReleaseLink class="btn" href={WEBAPP} soon="Web app coming soon">Open the web app</ReleaseLink>
       <a class="btn" href={DOCS}>Read the docs</a>
       <a class="btn" href={REPO}>Source code</a>
     </div>

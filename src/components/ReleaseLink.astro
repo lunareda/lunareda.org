@@ -1,0 +1,21 @@
+---
+// A link to the downloads or the web app. Before the first release (RELEASED in lib/links.ts)
+// a button shows its "soon" text instead, and a link in a sentence keeps its words with
+// "(coming soon)" after them.
+import { RELEASED } from "../lib/links";
+
+interface Props {
+  href: string;
+  class?: string;
+  soon?: string;
+}
+
+const { href, class: cls, soon = "Coming soon" } = Astro.props;
+---
+{RELEASED ? (
+  <a class={cls} href={href}><slot /></a>
+) : cls ? (
+  <span class={`${cls} btn-soon`} aria-disabled="true">{soon}</span>
+) : (
+  <span class="soon"><slot /> (coming soon)</span>
+)}

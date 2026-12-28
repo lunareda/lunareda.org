@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, DOCS, REPO, RELEASES, ISSUES, WEBAPP } from "../../lib/links";
+import { url, DOCS, REPO, RELEASES, RELEASED, ISSUES, WEBAPP } from "../../lib/links";
+import ReleaseLink from "../../components/ReleaseLink.astro";
 ---
 <Base title="Download LunarSchem and LunarWave" description="Download LunarSchem 0.1.0 with LunarWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
 <div class="page">
@@ -8,7 +9,11 @@ import { url, DOCS, REPO, RELEASES, ISSUES, WEBAPP } from "../../lib/links";
     <p class="kicker">Download · version 0.1.0</p>
     <h1>Get LunarSchem.</h1>
     <p class="lead">One download gives you LunarSchem with LunarWave and the layout editor built in, plus the <code>lunarschem-cli</code> command-line tool. Every build is free and open source under GPL-3.0-or-later.</p>
-    <p class="muted">Each button opens the latest release on GitHub. Pick the file for your system from its list.</p>
+    {RELEASED ? (
+      <p class="muted">Each button opens the latest release on GitHub. Pick the file for your system from its list.</p>
+    ) : (
+      <p class="muted">The first release is coming soon. Until then you can build LunarSchem from source, as below.</p>
+    )}
   </header>
 
   <div class="grid">
@@ -16,24 +21,24 @@ import { url, DOCS, REPO, RELEASES, ISSUES, WEBAPP } from "../../lib/links";
       <span class="badge" data-badge hidden>Your system</span>
       <h3 id="dl-win">Windows</h3>
       <p>Windows 10 or 11 on a 64-bit Intel or AMD PC (x64). The <code>.msi</code> installer or a portable <code>.zip</code>.</p>
-      <a class="btn btn-primary" href={RELEASES}>Download for Windows</a>
+      <ReleaseLink class="btn btn-primary" href={RELEASES} soon="Download coming soon">Download for Windows</ReleaseLink>
     </article>
     <article class="card platform-card" data-platform="mac" aria-labelledby="dl-mac">
       <span class="badge" data-badge hidden>Your system</span>
       <h3 id="dl-mac">macOS</h3>
       <p>macOS 11 or newer on a Mac with Apple silicon. A <code>.dmg</code> or a <code>.tar.gz</code>. Open the <code>.dmg</code> and move LunarSchem to Applications.</p>
-      <a class="btn btn-primary" href={RELEASES}>Download for macOS</a>
+      <ReleaseLink class="btn btn-primary" href={RELEASES} soon="Download coming soon">Download for macOS</ReleaseLink>
     </article>
     <article class="card platform-card" data-platform="linux" aria-labelledby="dl-linux">
       <span class="badge" data-badge hidden>Your system</span>
       <h3 id="dl-linux">Linux</h3>
       <p>64-bit Intel or AMD PCs (x64). A <code>.deb</code> package, an AppImage or a <code>.tar.gz</code>. Runs on Ubuntu 22.04 and newer and distributions with a similar glibc.</p>
-      <a class="btn btn-primary" href={RELEASES}>Download for Linux</a>
+      <ReleaseLink class="btn btn-primary" href={RELEASES} soon="Download coming soon">Download for Linux</ReleaseLink>
     </article>
     <article class="card platform-card" id="web" aria-labelledby="dl-web">
       <h3 id="dl-web">In your browser</h3>
       <p>Nothing to install. It runs on your device, simulates with ngspice in the browser, keeps working offline, and can be installed as an app from the browser menu. It works on phones and tablets too.</p>
-      <a class="btn" href={WEBAPP}>Open the web app</a>
+      <ReleaseLink class="btn" href={WEBAPP} soon="Web app coming soon">Open the web app</ReleaseLink>
     </article>
   </div>
 

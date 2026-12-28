@@ -11,13 +11,14 @@ try {
 } catch {
   videos = [];
 }
+import ReleaseLink from "../../components/ReleaseLink.astro";
 ---
 <Base title="Learn LunarSchem and LunarWave" description="Guides and docs for LunarSchem, LunarWave and LunarLayout, from a first schematic to simulation, netlisting, layout checks and scripting." section="learn">
 <div class="page">
   <header class="page-head">
     <p class="kicker">Learn</p>
     <h1>From first wire to first waveform.</h1>
-    <p class="lead">The <a href={DOCS}>docs</a> walk through real work in LunarSchem and LunarWave, from installing the app to checking a layout. The fastest way to try it is the <a href={WEBAPP}>web app</a>: open it and start from one of the built-in examples.</p>
+    <p class="lead">The <a href={DOCS}>docs</a> walk through real work in LunarSchem and LunarWave, from installing the app to checking a layout. The fastest way to try it is the <ReleaseLink href={WEBAPP}>web app</ReleaseLink>: open it and start from one of the built-in examples.</p>
   </header>
 
   <section class="section-title" aria-labelledby="videos">

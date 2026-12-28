@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { url, DOCS, REPO, WEBAPP } from "../../lib/links";
 import heroSchematic from "../../drawings/hero-schematic.svg?raw";
+import ReleaseLink from "../../components/ReleaseLink.astro";
 ---
 <Base title="LunarSchem: schematic capture and netlisting in Rust" description="LunarSchem is a free, open-source schematic editor that opens xschem files, simulates with ngspice, writes SPICE, Verilog and VHDL netlists, checks layouts, and runs on the desktop, in the browser and on phones." section="lunarschem">
 <div class="page">
@@ -11,7 +12,7 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
     <p class="lead">Draw at transistor level or with blocks, check the sheet, simulate, netlist and check the layout, all in one window. LunarSchem is written in pure Rust and runs the same on Windows, macOS, Linux and in your browser.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href={url("download/")}>Download LunarSchem</a>
-      <a class="btn" href={WEBAPP}>Open the web app</a>
+      <ReleaseLink class="btn" href={WEBAPP} soon="Web app coming soon">Open the web app</ReleaseLink>
       <a class="btn" href={REPO}>Source code</a>
     </div>
   </header>
@@ -84,7 +85,7 @@ import heroSchematic from "../../drawings/hero-schematic.svg?raw";
   </section>
   <ul class="feature-list">
     <li><strong>Desktop.</strong> Windows, macOS and Linux, with panels you can dock, float or move to their own windows.</li>
-    <li><strong>Web.</strong> The <a href={WEBAPP}>web app</a> installs as an offline app and keeps your work on your device.</li>
+    <li><strong>Web.</strong> The <ReleaseLink href={WEBAPP}>web app</ReleaseLink> installs as an offline app and keeps your work on your device.</li>
     <li><strong>Phone and touch.</strong> In a phone browser, the tools sit under your thumb. Pinch to zoom, tap to place parts and draw wires, and read waveforms by touch, upright or sideways. <a href={DOCS + "guides/phone/"}>See the gestures</a>.</li>
   </ul>
 

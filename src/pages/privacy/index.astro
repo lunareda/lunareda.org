@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { url, REPO, ISSUES, WEBAPP } from "../../lib/links";
+import ReleaseLink from "../../components/ReleaseLink.astro";
 ---
 <Base title="Privacy · LunarEDA" description="LunarEDA's website and LunarSchem collect no personal data: no accounts, no analytics, no tracking." section="privacy">
 <div class="page">
@@ -19,7 +20,7 @@ import { url, REPO, ISSUES, WEBAPP } from "../../lib/links";
 
   <section class="panel" aria-labelledby="p-app">
     <h2 id="p-app">LunarSchem</h2>
-    <p>LunarSchem sends nothing about you or your designs to the LunarSchem project. Your schematics, libraries, results, settings and undo history stay on your device: in your files and the app's settings folder on the desktop, and in your browser's storage for the <a href={WEBAPP}>web app</a>.</p>
+    <p>LunarSchem sends nothing about you or your designs to the LunarSchem project. Your schematics, libraries, results, settings and undo history stay on your device: in your files and the app's settings folder on the desktop, and in your browser's storage for the <ReleaseLink href={WEBAPP}>web app</ReleaseLink>.</p>
     <p>It connects to the internet only:</p>
     <ul class="steps">
       <li><strong>To check for updates</strong>, once a day in the desktop app. GitHub sees your network address and the app version. Turn it off in Preferences, Updates.</li>

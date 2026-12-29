@@ -3,10 +3,10 @@ import Base from "../../layouts/Base.astro";
 import { url, DOCS, REPO, RELEASES, RELEASED, ISSUES, WEBAPP } from "../../lib/links";
 import ReleaseLink from "../../components/ReleaseLink.astro";
 ---
-<Base title="Download LunarSchem and LunarWave" description="Download LunarSchem 0.1.0 with LunarWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
+<Base title="Download LunarSchem and LunarWave" description="Download LunarSchem 0.1.1 with LunarWave for Windows, macOS and Linux, or run it in your browser. Free and open source." section="download">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">Download · version 0.1.0</p>
+    <p class="kicker">Download · version 0.1.1</p>
     <h1>Get LunarSchem.</h1>
     <p class="lead">One download gives you LunarSchem with LunarWave and the layout editor built in, plus the <code>lunarschem-cli</code> command-line tool. Every build is free and open source under GPL-3.0-or-later.</p>
     {RELEASED ? (
@@ -46,9 +46,9 @@ import ReleaseLink from "../../components/ReleaseLink.astro";
 
   <section class="panel" aria-labelledby="dl-unsigned">
     <h2 id="dl-unsigned">Opening the app the first time.</h2>
-    <p>The 0.1.0 installers are not signed with a platform certificate yet, so your system asks before it opens them the first time.</p>
+    <p>The 0.1.1 installers are not signed with a platform certificate yet, so your system asks before it opens them the first time.</p>
     <ul class="steps">
-      <li><strong>macOS:</strong> Control-click LunarSchem in Finder, choose Open, then Open again. Or allow it in System Settings, Privacy &amp; Security.</li>
+      <li><strong>macOS:</strong> open LunarSchem once and close the warning. Then, in System Settings, Privacy &amp; Security, choose Open Anyway.</li>
       <li><strong>Windows:</strong> when the warning appears, choose More info, then Run anyway.</li>
     </ul>
     <p>Every release page lists <code>SHA256SUMS</code>, so you can check that your download is complete and unchanged. Step-by-step instructions for each system are in the <a href={DOCS + "install/"}>install guide</a>.</p>
@@ -76,7 +76,7 @@ cargo run --release -p lunarschem-desktop</code></pre>
   <section class="panel" aria-labelledby="dl-next">
     <h2 id="dl-next">Next steps.</h2>
     <ol class="steps">
-      <li>Draw your first schematic with the <a href={DOCS}>docs</a>, or open one of the 17 built-in examples.</li>
+      <li>Draw your first schematic with the <a href={DOCS}>docs</a>, or open one of the built-in examples.</li>
       <li>Find more guides on <a href={url("learn/")}>Learn</a>.</li>
       <li>Report problems or ideas on <a href={ISSUES}>GitHub</a>.</li>
     </ol>

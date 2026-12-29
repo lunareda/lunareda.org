@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { readFileSync } from "node:fs";
-import { url, DOCS, REPO, WEBAPP } from "../../lib/links";
+import { url, DOCS, REPO, WEBAPP, EXAMPLES } from "../../lib/links";
 import { PLAYLIST, videoUrl } from "../../lib/playlist.mjs";
 
 // Written by scripts/fetch-videos.mjs before the build; thumbnails are copies in public/videos/.
@@ -77,7 +77,7 @@ import ReleaseLink from "../../components/ReleaseLink.astro";
 
   <section class="panel" aria-labelledby="worked">
     <h2 id="worked">A worked design.</h2>
-    <p>The LunarSchem repository holds a <a href={REPO + "/tree/main/tutorial/sky130-buck-converter"}>SKY130 buck converter workspace</a>: transistor characterisation, corners, LunarWave probing and mixed-signal simulation with a digital control block, written up as a tutorial and progress log.</p>
+    <p>The examples hold a <a href={EXAMPLES + "buck-converter"}>SKY130 buck converter workspace</a>: 5 V to 1.8 V, designed from the transistors up, with a closed feedback loop and results at seven corners.</p>
   </section>
 
   <section class="panel" aria-labelledby="help">

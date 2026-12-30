@@ -4,7 +4,7 @@ import "../styles/site.css";
 import liteScript from "../scripts/lite.js?raw";
 import themeScript from "../scripts/theme.js?raw";
 import Logo from "../components/Logo.astro";
-import { NAV, GITHUB, REPO, url } from "../lib/links";
+import { NAV, GITHUB, REPO, ROADMAP, url } from "../lib/links";
 
 interface Props {
   title: string;
@@ -73,6 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <li><a href={url("download/")}>Download</a></li>
       <li><a href={url("learn/")}>Learn</a></li>
       <li><a href={url("about/")}>About</a></li>
+      <li><a href={ROADMAP}>Roadmap</a></li>
       <li><a href={url("privacy/")}>Privacy</a></li>
       <li><a href={REPO}>Source code</a></li>
       <li><a href={GITHUB}>GitHub</a></li>

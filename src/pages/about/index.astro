@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, GITHUB, REPO, ISSUES } from "../../lib/links";
+import { url, GITHUB, REPO, ISSUES, ROADMAP, VISION, RESEARCH } from "../../lib/links";
 ---
 <Base title="About LunarEDA" description="LunarEDA builds free, open-source tools for designing chips and circuits, written in Rust, for the desktop and the browser." section="about">
 <div class="page">
@@ -26,6 +26,12 @@ import { url, GITHUB, REPO, ISSUES } from "../../lib/links";
     <article class="card"><h3>LunarWave</h3><p>The waveform viewer, built into LunarSchem and also a standalone app.</p><p><a href={url("lunarwave/")}>More about LunarWave</a></p></article>
     <article class="card"><h3>LunarLayout</h3><p>The IC layout editor, built into LunarSchem and also a standalone app.</p><p><a href={url("lunarlayout/")}>More about LunarLayout</a></p></article>
   </div>
+
+  <section class="panel" aria-labelledby="direction">
+    <h2 id="direction">Where we are going</h2>
+    <p><strong>Building the future of open-source chip design.</strong> Our first focus is everyday reliability across analog, digital and mixed-signal workflows, followed by deeper analysis, physical design automation and locally trained design aids verified by simulation and silicon.</p>
+    <p>Read the <a href={VISION}>vision</a>, the <a href={ROADMAP}>2027–2028 roadmap</a> and the <a href={RESEARCH}>research plan</a> on GitHub.</p>
+  </section>
 
   <section class="panel" aria-labelledby="involved">
     <h2 id="involved">Get involved</h2>

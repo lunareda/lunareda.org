@@ -9,6 +9,9 @@ export function url(path: string): string {
 export const DOCS = "https://docs.lunareda.org/";
 export const GITHUB = "https://github.com/lunareda";
 export const REPO = "https://github.com/lunareda/lunarschem";
+export const ROADMAP = GITHUB + "/.github/blob/main/ROADMAP.md";
+export const VISION = GITHUB + "/.github/blob/main/VISION.md";
+export const RESEARCH = GITHUB + "/.github/blob/main/RESEARCH.md";
 export const EXAMPLES = GITHUB + "/lunarschem-examples/tree/main/";
 export const RELEASES = REPO + "/releases/latest";
 export const ISSUES = REPO + "/issues";
